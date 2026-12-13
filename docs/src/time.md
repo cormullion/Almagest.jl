@@ -1,14 +1,14 @@
 # Time
 
 The algorithms in this package come from Jean Meeus,
-*Astronomical Algorithms* (2nd edition 1998). You should refer
+*Almagestnomical Algorithms* (2nd edition 1998). You should refer
 to this for all details about what is going on in the code.
 
 ## Conventions
 
 Years 
 
-- Astronomical numbering with a year 0 (0 = 1 BC, −1 = 2 BC)
+- Almagestnomical numbering with a year 0 (0 = 1 BC, −1 = 2 BC)
 
 Months
 

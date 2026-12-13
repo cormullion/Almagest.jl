@@ -1,4 +1,4 @@
-# Astro.jl - astronomy formulas
+# Almagest.jl - Almagestnomy formulas
 
 | **Documentation**                                  | **Build Status**                          | **Tests and Coverage**          |
 |:--------------------------------------------------:|:-----------------------------------------:|:-------------------------------:|
@@ -7,18 +7,18 @@
 
 ## About this package
 
-This module provies astronomical algorithms, for finding out sun positions, moon phases, planet positions, etc. It implements some of formulae published by the famous Jean Meeus, Belgian meteorologist and astronomer, and an well-known expert in celestial mechanics, spherical astronomy, and mathematical astronomy since the 1970s.
+This module provies Almagestnomical algorithms, for finding out sun positions, moon phases, planet positions, etc. It implements some of formulae published by the famous Jean Meeus, Belgian meteorologist and Almagestnomer, and an well-known expert in celestial mechanics, spherical Almagestnomy, and mathematical Almagestnomy since the 1970s.
 
 The Julia code in this package was written in 2014, just after I started learning Julia, for versions 0.2 and 0.3. It continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy! 
 
-For a comprehensive library of astronomical routines, visit [JuliaAstro/AstroLib](https://github.com/JuliaAstro/AstroLib.jl).
+For a comprehensive library of Almagestnomical routines, visit [JuliaAlmagest/AlmagestLib](https://github.com/JuliaAlmagest/AlmagestLib.jl).
 
 ## Usage
 
 Where is the moon at the moment?
 
 ```julia
-using Astro
+using Almagest
 using Dates
 
 # London (Greenwich)
@@ -55,7 +55,7 @@ hour_angle = mod2pi(
     apparent_sidereal_time_greenwich(jd) + 
     longitude - ra_topo
 )
-azimuth, altitude = Astro.equ_to_horiz(hour_angle, dec_topo)
+azimuth, altitude = Almagest.equ_to_horiz(hour_angle, dec_topo)
 
 println("Time (UTC): \t $(Dates.now(Dates.UTC))")
 println("RA:         \t $(rad2deg(ra_topo) / 15) hours")
@@ -80,19 +80,19 @@ The Moon is below the horizon.
 
 ## Reference
 
-Jean Meeus, _Astronomical Algorithms_, second edition, 1998, Willmann-Bell, Inc.
+Jean Meeus, _Almagestnomical Algorithms_, second edition, 1998, Willmann-Bell, Inc.
 
 [docs-development-img]: https://img.shields.io/badge/docs-development-blue.svg
-[docs-development-url]: http://cormullion.github.io/Astro.jl/dev/
+[docs-development-url]: http://cormullion.github.io/Almagest.jl/dev/
 
 [docs-stable-img]: https://img.shields.io/badge/docs-stable-blue.svg
-[docs-stable-url]: http://cormullion.github.io/Astro.jl/dev/
+[docs-stable-url]: http://cormullion.github.io/Almagest.jl/dev/
 
-[codecov-img]: https://codecov.io/gh/cormullion/Astro.jl/branch/master/graph/badge.svg
-[codecov-url]: https://codecov.io/gh/cormullion/Astro.jl
+[codecov-img]: https://codecov.io/gh/cormullion/Almagest.jl/branch/master/graph/badge.svg
+[codecov-url]: https://codecov.io/gh/cormullion/Almagest.jl
 
-[ci-img]: https://github.com/cormullion/Astro.jl/workflows/CI/badge.svg
-[ci-url]: https://github.com/cormullion/Astro.jl/actions?query=workflow%3ACI
+[ci-img]: https://github.com/cormullion/Almagest.jl/workflows/CI/badge.svg
+[ci-url]: https://github.com/cormullion/Almagest.jl/actions?query=workflow%3ACI
 
-[pkgeval-img]: https://perf.julialang.org/badges/pkgeval/Astro.svg
-[pkgeval-url]: https://perf.julialang.org/pkgeval/Astro
+[pkgeval-img]: https://perf.julialang.org/badges/pkgeval/Almagest.svg
+[pkgeval-url]: https://perf.julialang.org/pkgeval/Almagest

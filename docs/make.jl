@@ -2,16 +2,16 @@ using Documenter
 using DocumenterTools: Themes
 using DocumenterLandingPage
 using DocumenterCodeBlocks
-using Astro
+using Almagest
 
 # Setup for doctests in docstrings
-DocMeta.setdocmeta!(Astro, :DocTestSetup, :(using Astro))
+DocMeta.setdocmeta!(Almagest, :DocTestSetup, :(using Almagest))
 
 println("Starting makedocs")
 
 makedocs(
-    modules  = [Astro],
-    sitename = "Astro",
+    modules  = [Almagest],
+    sitename = "Almagest",
     plugins = [
         LandingPage(),
         CodeBlocks()
@@ -20,7 +20,7 @@ makedocs(
     format   = Documenter.HTML(
         size_threshold = nothing,
         prettyurls = get(ENV, "CI", nothing) == "true",
-        assets = ["assets/astro-docs.css"],
+        assets = ["assets/Almagest-docs.css"],
         collapselevel = 2,
     ),
     pages = [
@@ -36,7 +36,7 @@ makedocs(
 
 println("Finished makedocs")
 
-repo = "github.com/cormullion/Astro.jl.git"
+repo = "github.com/cormullion/Almagest.jl.git"
 withenv("GITHUB_REPOSITORY" => repo) do
     deploydocs(
         repo = repo,

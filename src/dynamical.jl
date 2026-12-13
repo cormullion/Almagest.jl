@@ -281,7 +281,7 @@ Return deltaT as seconds of time.
 Functions which calculate the deltaT correction to convert between
 dynamical and universal time.
 
-Reference: Jean Meeus, _Astronomical Algorithms_, second edition, 1998
+Reference: Jean Meeus, _Almagestnomical Algorithms_, second edition, 1998
 
 For a historical range from 1620 to a recent year, we interpolate from a
 table of observed values. Outside that range we use formulae.

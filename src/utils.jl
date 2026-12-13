@@ -36,7 +36,7 @@ current_obliquity = deg2rad(23.5)
 Set the observer's latitude. Radians, North of equator.
 """
 function set_latitude(lat)
-    Astro.observer_latitude = lat
+    Almagest.observer_latitude = lat
 end
 
 """
@@ -45,11 +45,11 @@ end
 Set the observer's longitude. Radians, positive east of Greenwich.
 """
 function set_longitude(long)
-    Astro.observer_longitude = long
+    Almagest.observer_longitude = long
 end
 
 function set_obliquity(ob)
-    Astro.currentobliquity = ob
+    Almagest.currentobliquity = ob
 end
 
 # set_longitude(observer_longitude)
@@ -57,15 +57,15 @@ end
 # set_obliquity(deg2rad(23.5))
 
 function get_latitude() 
-    return Astro.observer_latitude
+    return Almagest.observer_latitude
 end
 
 function get_longitude()
-    return Astro.observer_longitude
+    return Almagest.observer_longitude
 end
 
 function get_obliquity()
-     return Astro.currentobliquity
+     return Almagest.currentobliquity
 end
 
 # Meeus chapter 4, quadratic curve fitting:

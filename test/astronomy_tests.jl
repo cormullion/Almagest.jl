@@ -1,8 +1,8 @@
-using Test, Astro
+using Test, Almagest
 
 arcsec(x) = rad2deg(x) * 3600
 
-@testset "astronomy" begin
+@testset "Almagestnomy" begin
 
     @testset "Kepler's equation" begin
         # Residual check: E - e sin E == M, from near-circular to e = 0.99
@@ -20,13 +20,13 @@ arcsec(x) = rad2deg(x) * 3600
 
     @testset "nutation and obliquity (Meeus example 22.a, 1987 April 10 0h TD)" begin
         jd = 2446895.5
-        @test arcsec(Astro.nut_in_lon(jd)) ≈ -3.788 atol=0.01
-        @test arcsec(Astro.nut_in_obl(jd)) ≈  9.443 atol=0.01
-        @test rad2deg(Astro.obliquity_high(jd)) ≈ dms_to_d(23, 26, 27.407) atol=1e-6
-        @test rad2deg(Astro.true_obliquity(jd)) ≈ dms_to_d(23, 26, 36.850) atol=1e-6
+        @test arcsec(Almagest.nut_in_lon(jd)) ≈ -3.788 atol=0.01
+        @test arcsec(Almagest.nut_in_obl(jd)) ≈  9.443 atol=0.01
+        @test rad2deg(Almagest.obliquity_high(jd)) ≈ dms_to_d(23, 26, 27.407) atol=1e-6
+        @test rad2deg(Almagest.true_obliquity(jd)) ≈ dms_to_d(23, 26, 36.850) atol=1e-6
         # Low and high precision mean obliquity agree to well under an arcsecond
         for j in (2451545.0, 2451545.0 + 36525, 2451545.0 - 36525)
-            @test abs(arcsec(obliquity(j) - Astro.obliquity_high(j))) < 0.05
+            @test abs(arcsec(obliquity(j) - Almagest.obliquity_high(j))) < 0.05
         end
     end
 
@@ -81,8 +81,8 @@ arcsec(x) = rad2deg(x) * 3600
         # Meeus example 33.a: Venus, 1992 December 20 0h TD.
         # Apparent α = 21h04m41.454s (316.1727°), δ = -18°53'16.84" (-18.88801°)
         jd = 2448976.5
-        eps = Astro.true_obliquity(jd)          # the TRUE obliquity, not the mean one
-        ra, dec = geocentric_planet(jd, "Venus", Astro.nut_in_lon(jd), eps, days_per_second)
+        eps = Almagest.true_obliquity(jd)          # the TRUE obliquity, not the mean one
+        ra, dec = geocentric_planet(jd, "Venus", Almagest.nut_in_lon(jd), eps, days_per_second)
         # Regression bound
         @test rad2deg(ra)  ≈ 316.1727  atol=0.01
         @test rad2deg(dec) ≈ -18.88801 atol=0.01
@@ -105,11 +105,11 @@ arcsec(x) = rad2deg(x) * 3600
         @test a[2] ≈ b[2] atol=1e-4
     end
 
-    @testset "astrology: sign changes sensibly" begin
+    @testset "Almagestlogy: sign changes sensibly" begin
         # Sun is in Aries around the March equinox and Capricorn in late December
-        @test astrology("Sun", cal_to_jd(2021, 4, 10)) == "Aries"
-        @test astrology("Sun", cal_to_jd(2021, 12, 31)) == "Capricorn"
-        @test astrology("Moon", 2451545.0) == "not available"
+        @test Almagestlogy("Sun", cal_to_jd(2021, 4, 10)) == "Aries"
+        @test Almagestlogy("Sun", cal_to_jd(2021, 12, 31)) == "Capricorn"
+        @test Almagestlogy("Moon", 2451545.0) == "not available"
     end
 
     @testset "Pluto (Meeus example 37.a, 1992 October 13 0h TD)" begin

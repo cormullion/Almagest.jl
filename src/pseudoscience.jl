@@ -1,5 +1,5 @@
 export
-    astrology,
+    Almagestlogy,
     biorhythm
 
 """
@@ -29,7 +29,7 @@ function biorhythm(jd_origin, jd_current)
 end
 
 """
-    astrology(body, jd)
+    Almagestlogy(body, jd)
 
 Return star sign for solar system body for a particular date
 
@@ -40,7 +40,7 @@ Parameters:
 Return:
     starsign: string of star sign
 """
-function astrology(body, jd)
+function Almagestlogy(body, jd)
     global days_per_second
     signs = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio",
     "Sagittarius", "Capricorn", "Aquarius", "Pisces"]

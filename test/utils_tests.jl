@@ -1,4 +1,4 @@
-using Test, Astro
+using Test, Almagest
 
 # Signed, wrapped angular distance between a and b (radians), for comparisons
 # that must not care whether an angle is written as 0 or 2π.

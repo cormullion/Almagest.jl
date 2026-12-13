@@ -5,7 +5,7 @@
 This code can be used to find the position of a planet in the sky, on a specific date and time, at a specific location on earth.
 
 ```@example
-using Astro, Dates
+using Almagest, Dates
 
 format_hms(ra) = (
     h_m_s = fday_to_hms(ra / 2π);
@@ -60,7 +60,7 @@ println(string(planet, "\n",
 After all, Pluto is also a planet:
 
 ```@example
-using Astro, Dates
+using Almagest, Dates
 
 planet = "Pluto"
 location = (50.7250381, -3.5247326)
@@ -73,7 +73,7 @@ jd    = jd_ut + deltaT_seconds(jd_ut) / 86400
 eps  = true_obliquity(jd)                       # radians
 dpsi = nut_in_lon(jd)                           # radians
 gst  = apparent_sidereal_time_greenwich(jd_ut)  # radians, needs UT
-ra_pluto_rad, dec_pluto_rad = Astro.apparent_pluto(jd, dpsi, eps)
+ra_pluto_rad, dec_pluto_rad = Almagest.apparent_pluto(jd, dpsi, eps)
 # local hour angle
 H       = gst + get_longitude() - ra_pluto_rad                        
 # azimuth from north, clockwise

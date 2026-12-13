@@ -1,4 +1,4 @@
-using Luxor, Colors, Astro
+using Luxor, Colors, Almagest
 
 function starpoly(p, n)
     for i in range(0, 1, n)
@@ -9,9 +9,9 @@ function starpoly(p, n)
     return
 end
 
-sphere = readsvg(dirname(dirname(pathof(Astro))) * "/docs/src/assets/spherical.svg")
+sphere = readsvg(dirname(dirname(pathof(Almagest))) * "/docs/src/assets/spherical.svg")
 
-Drawing(600, 600, dirname(dirname(pathof(Astro))) * "/docs/src/assets/logo.png")
+Drawing(600, 600, dirname(dirname(pathof(Almagest))) * "/docs/src/assets/logo.png")
 origin()
 
 squircle(O, 296, 296, rt = 0.25, action = :path)

@@ -1,4 +1,4 @@
-module Astro
+module Almagest
 
 using Dates
 

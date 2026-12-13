@@ -4,6 +4,6 @@
 ```
 
 ```@autodocs
-Modules = [Astro]
+Modules = [Almagest]
 Order   = [:macro, :function, :type, :constant, ]
 ```

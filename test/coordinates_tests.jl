@@ -1,4 +1,4 @@
-using Test, Astro
+using Test, Almagest
 
 @testset "coordinates" begin
 
@@ -82,7 +82,7 @@ using Test, Astro
         # Right ascension is in RADIANS in, radians out
         jd  = 2451545.0
         L   = deg2rad(10.0)
-        gst = Astro.apparent_sidereal_time_greenwich(jd)
+        gst = Almagest.apparent_sidereal_time_greenwich(jd)
         dec0 = deg2rad(20.0)
         d   = 0.0025          # AU, close enough for a large parallax
 

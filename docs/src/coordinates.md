@@ -1,7 +1,7 @@
 # Coordinates
 
 The algorithms in this package come from Jean Meeus,
-*Astronomical Algorithms* (2nd edition 1998). You should refer
+*Almagestnomical Algorithms* (2nd edition 1998). You should refer
 to this for all details about what is going on in the code.
 
 ## Conventions
@@ -24,7 +24,7 @@ Observer's latitude
 
 Azimuth
 
-- measured from north, clockwise through east: 0 = N, π/2 = E, π = S, 3π/2 = W. (Actually Meeus defines azimuth from the south, westward. Astro.jl measures azimuth from the north, so a Meeus azimuth `A` becomes `A + 180°`.)
+- measured from north, clockwise through east: 0 = N, π/2 = E, π = S, 3π/2 = W. (Actually Meeus defines azimuth from the south, westward. Almagest.jl measures azimuth from the north, so a Meeus azimuth `A` becomes `A + 180°`.)
 
 Hour angle `H`
 
@@ -32,7 +32,7 @@ Hour angle `H`
 
 Distances 
 
-- Astronomical units (AU) for planets and the Sun, kilometres for the Moon and for `geodesic_distance`.
+- Almagestnomical units (AU) for planets and the Sun, kilometres for the Moon and for `geodesic_distance`.
 
 ### Observer's location
 
@@ -201,7 +201,7 @@ Only the *difference* in longitude matters.
 `local_hour_angle(ra, gst)` → radians
 
 ```julia
-H = Astro.local_hour_angle(ra, apparent_sidereal_time_greenwich(jd_ut))
+H = Almagest.local_hour_angle(ra, apparent_sidereal_time_greenwich(jd_ut))
 ```
 
 returns `gst + get_longitude() − ra`. This is the local sidereal time minus the right ascension, or:

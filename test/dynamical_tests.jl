@@ -1,4 +1,4 @@
-using Test, Astro
+using Test, Almagest
 
 @testset "dynamical time" begin
 

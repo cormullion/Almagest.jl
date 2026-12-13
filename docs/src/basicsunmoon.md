@@ -5,7 +5,7 @@
 Problem: find the positions of the Sun and Moon in the sky over Reykjavik, Iceland, at 17:48 UT on 12 August 2026.
 
 ```@example
-using Astro, Dates
+using Almagest, Dates
 
 set_latitude(deg2rad(64.1355))
 # longitudes are "east positive": Iceland 
@@ -48,7 +48,7 @@ The sun and moon are both are in the south-west and, unusually, in the same posi
 Find the position in the sky of the sun at noon for every day in the year 2027. As seen from Heidelberg, in Germany, which has coordinates 49°25′N 08°43′E .
 
 ```@example
-using Astro, Dates, TimeZones
+using Almagest, Dates, TimeZones
 
 start_date = ZonedDateTime(2027, 1, 1, 12, 0, 0, tz"Europe/Berlin")
 end_date = ZonedDateTime(2027, 12, 31, 12, 0, 0, tz"Europe/Berlin")

@@ -1,7 +1,7 @@
 # Pitfalls
 
-Working with any astronomy software can be challenging, and
-so working with Astro.jl isn't going to be entirely
+Working with any Almagestnomy software can be challenging, and
+so working with Almagest.jl isn't going to be entirely
 straightforward. Here are a few tips that can be offered to
 save you a bit of grief later.
 

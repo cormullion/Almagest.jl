@@ -3,7 +3,7 @@
 Where is Mars at the moment?
 
 ```@example
-using Astro, Dates
+using Almagest, Dates
 
 ut = DateTime(2026, 12, 9, 4, 0, 0)          # UTC
 jd_ut = Dates.datetime2julian(ut)
