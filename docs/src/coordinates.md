@@ -1,7 +1,7 @@
 # Coordinates
 
 The algorithms in this package come from Jean Meeus,
-*Almagestnomical Algorithms* (2nd edition 1998). You should refer
+*Astronomical Algorithms* (2nd edition 1998). You should refer
 to this for all details about what is going on in the code.
 
 ## Conventions
@@ -32,7 +32,7 @@ Hour angle `H`
 
 Distances 
 
-- Almagestnomical units (AU) for planets and the Sun, kilometres for the Moon and for `geodesic_distance`.
+- Astronomical units (AU) for planets and the Sun, kilometres for the Moon and for `geodesic_distance`.
 
 ### Observer's location
 

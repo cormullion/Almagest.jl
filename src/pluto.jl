@@ -105,7 +105,7 @@ function geocentric_pluto(jd)
 end
 
 # Find heliocentric ecliptic (J2000) position from `heliocentric_pluto`
-# Precess it to the mean ecliptic of date (Meeus, Almagestnomical Algorithms, 21.5-21.7).
+# Precess it to the mean ecliptic of date (Meeus, Astronomical Algorithms, 21.5-21.7).
 # Subtract the Earth's VSOP87D position, iterate for light-time, add nutation.
 
 """

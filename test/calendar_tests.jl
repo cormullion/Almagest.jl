@@ -12,7 +12,7 @@ using Test, Almagest, Dates
         @test !is_leap_year(333, false)
     end
 
-    # Reference values: Meeus, Almagestnomical Algorithms 2nd ed., chapter 7
+    # Reference values: Meeus, Astronomical Algorithms 2nd ed., chapter 7
     @testset "cal_to_jd reference values" begin
         gregorian = [
             (2000, 1, 1.5, 2451545.0),

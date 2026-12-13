@@ -1,4 +1,4 @@
-# Almagest.jl - Almagestnomy formulas
+# Almagest.jl - Astrononomy formulas
 
 | **Documentation**                                  | **Build Status**                          | **Tests and Coverage**          |
 |:--------------------------------------------------:|:-----------------------------------------:|:-------------------------------:|
@@ -7,11 +7,11 @@
 
 ## About this package
 
-This module provies Almagestnomical algorithms, for finding out sun positions, moon phases, planet positions, etc. It implements some of formulae published by the famous Jean Meeus, Belgian meteorologist and Almagestnomer, and an well-known expert in celestial mechanics, spherical Almagestnomy, and mathematical Almagestnomy since the 1970s.
+This module provies astronomical algorithms, for finding out sun positions, moon phases, planet positions, etc. It implements some of formulae published by the famous Jean Meeus, Belgian meteorologist and astronomer, and an well-known expert in celestial mechanics, spherical Astronomy, and mathematical Astronomy since the 1970s.
 
 The Julia code in this package was written in 2014, just after I started learning Julia, for versions 0.2 and 0.3. It continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy! 
 
-For a comprehensive library of Almagestnomical routines, visit [JuliaAlmagest/AlmagestLib](https://github.com/JuliaAlmagest/AlmagestLib.jl).
+For a comprehensive library of Astronomical routines, visit [JuliaAstro/AstroLib](https://github.com/JuliaAstro/AstroLib.jl).
 
 ## Usage
 
@@ -80,7 +80,7 @@ The Moon is below the horizon.
 
 ## Reference
 
-Jean Meeus, _Almagestnomical Algorithms_, second edition, 1998, Willmann-Bell, Inc.
+Jean Meeus, _Astronomical Algorithms_, second edition, 1998, Willmann-Bell, Inc.
 
 [docs-development-img]: https://img.shields.io/badge/docs-development-blue.svg
 [docs-development-url]: http://cormullion.github.io/Almagest.jl/dev/

@@ -26,7 +26,7 @@ Lunar position model ELP2000-82 of Chapront.
 The resulting values are for the equinox of date and have been adjusted
 for light-time.
 
-This is the simplified version of Jean Meeus, _Almagestnomical Algorithms_,
+This is the simplified version of Jean Meeus, _Astronomical Algorithms_,
 second edition, 1998, Willmann-Bell, Inc.
 
 =#

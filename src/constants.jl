@@ -33,7 +33,7 @@ global seconds_per_day = 24 * 60 * 60
 # How many days in a second?
 global days_per_second = 1 / seconds_per_day
 
-# How many kilometres in an Almagestnomical unit?
+# How many kilometres in an Astronomical unit?
 global km_per_au = 149597870
 
 # For rise-set-transit: altitude deflection caused by refraction

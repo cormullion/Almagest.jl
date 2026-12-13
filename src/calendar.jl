@@ -7,14 +7,14 @@
 #
 # Unless otherwise specified, Julian Day Numbers are fractional values.
 #
-# Numeric years use the Almagestnomical convention of a year 0: 0 = 1BC, -1 = 2BC,
+# Numeric years use the Astronomical convention of a year 0: 0 = 1BC, -1 = 2BC,
 # etc.
 #
 # Numeric months are 1-based: Jan = 1 Dec = 12.
 #
 # Numeric days are the same as the calendar value.
 #
-# Reference: Jean Meeus, _Almagestnomical Algorithms_, second edition, 1998, Willmann-Bell, Inc.
+# Reference: Jean Meeus, _Astronomical Algorithms_, second edition, 1998, Willmann-Bell, Inc.
 
 export
     is_leap_year,

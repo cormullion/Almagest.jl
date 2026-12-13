@@ -2,7 +2,7 @@ using Test, Almagest
 
 arcsec(x) = rad2deg(x) * 3600
 
-@testset "Almagestnomy" begin
+@testset "Astronomy" begin
 
     @testset "Kepler's equation" begin
         # Residual check: E - e sin E == M, from near-circular to e = 0.99
