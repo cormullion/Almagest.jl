@@ -9,7 +9,7 @@
 	--lessdark: hsl(237, 20%, 16%);
 }
 
-/* for the DocumenterLandinhPage 
+/* for the DocumenterLandingPage 
 the 20 at the end of each color is /ff alpha?
 */
 
@@ -18,12 +18,13 @@ html.theme--catppuccin-frappe,
 html.theme--catppuccin-macchiato,
 html.theme--catppuccin-mocha {
 	--landing-glow: hsla(240, 33%, 81%, 0.1);
-	--landing-glow-filter: blur(40px);
+	--landing-glow-filter: blur(30px);
 }
 
-html.theme--documenter-light, html.theme--catppuccin-latte {
+html.theme--documenter-light,
+html.theme--catppuccin-latte {
 	--landing-glow: hsla(240, 8%, 10%, 0.1);
-	--landing-glow-filter: blur(40px);
+	--landing-glow-filter: blur(30px);
 }
 
 
@@ -39,8 +40,8 @@ html.theme--documenter-dark a {
 	color: var(--signage);
 }
 
-html.theme--documenter-dark p > a:after {
-	padding-left:0.2rem;
+html.theme--documenter-dark p>a:after {
+	padding-left: 0.2rem;
 	font-family: "JuliaMono";
 	content: "⮻";
 	color: var(--signage);
@@ -48,8 +49,8 @@ html.theme--documenter-dark p > a:after {
 	font-size: 120%;
 }
 
-html.theme--documenter-light p > a:after {
-	padding-left:0.2rem;
+html.theme--documenter-light p>a:after {
+	padding-left: 0.2rem;
 	font-family: "JuliaMono";
 	content: "⮻";
 	background-color: inherit;
