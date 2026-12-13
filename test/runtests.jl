@@ -8,5 +8,5 @@ using Aqua
     include("calendar_tests.jl")
     include("coordinates_tests.jl")
     include("dynamical_tests.jl")
-    include("Astronomy_tests.jl")
+    include("astronomy_tests.jl")
 end

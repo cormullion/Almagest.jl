@@ -5,12 +5,12 @@ layout: home
 
 hero:
   name: Almagest.jl
-  text: Astronomical algorithms
-  tagline: Astronomical algorithms
+  text: various astronomical algorithms for finding positions of solar system bodies
+  tagline: astronomical algorithms
   actions:
     - theme: brand
-      text: text
-      link: link
+      text: Introduction
+      link: basicsunmoon
     - theme: alt
       text: View on GitHub
       link: https://github.com/cormullion/Almagest.jl
@@ -24,7 +24,7 @@ features:
       dark: /figures/icon-1.svg
       alt: colorful graphic
       wrap: true
-    title: title 1
+    title: Introduction
     details: "details 2"
     link: coordinates
   - icon:
