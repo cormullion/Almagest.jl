@@ -47,8 +47,8 @@ The sun and moon are both are in the south-west and, unusually, in the same posi
 
 Find the position in the sky of the sun at noon for every day in the year 2027. As seen from Heidelberg, in Germany, which has coordinates 49°25′N 08°43′E .
 
-```@example
-using Almagest, Dates, TimeZones
+```@example lineplot
+using Almagest, Dates, TimeZones, UnicodePlots
 
 start_date = ZonedDateTime(2027, 1, 1, 12, 0, 0, tz"Europe/Berlin")
 end_date = ZonedDateTime(2027, 12, 31, 12, 0, 0, tz"Europe/Berlin")
@@ -78,7 +78,5 @@ for d in julian_dates
     push!(positions, [rad2deg(az), rad2deg(alt)])
 end
 
-using UnicodePlots
-scatterplot(first.(positions), last.(positions),
-title = "Analemma")
+scatterplot(first.(positions), last.(positions), title = "Analemma")
 ```

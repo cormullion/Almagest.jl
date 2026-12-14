@@ -6,6 +6,52 @@ struct Facet
     color::Int64
 end
 
+using Luxor
+
+"""
+    gear(pos, radius, teeth; action = :fill)
+
+To mesh two gears, match the tooth size: choose radii such that r1/n1 == r2/n2, for
+example 16 teeth at radius 80 (=5) and 10 teeth at radius 50 (50/10). Set
+the centre distance to r1 + r2. Rotate the second gear. Gear
+1 has a gap pointing along +x, towards gear 2. Gear 2 needs
+a tooth pointing back along −x, so rotate it by π - π/n2.
+This works for both odd and even tooth counts.
+
+To animate them turning, rotate gear 1 by θ and gear 2 by π - π/n2 - θ * n1/n2. 
+The speeds are inversely proportional to the tooth counts and the 
+directions are opposite.
+
+The straight-sided teeth are a simplification, not true
+involute profiles, so they mesh convincingly in a drawing
+but aren't exact conjugate gears. If you want more or less
+play, widen or narrow the tip fractions (0.37/0.63) and base
+fractions (0.17/0.83).
+"""
+function gear(
+        pos, radius, teeth; action = :fill,
+        rotation = 0
+    )
+    return @layer begin
+        translate(pos)
+        rotate(rotation)
+        m = 2radius / teeth       # tooth size; must match between meshing gears
+        rtip = radius + m            # tips stand m above the pitch circle
+        rroot = radius - 1.3m        # roots sit 1.25m below it (gives clearance)
+        step = 2π / teeth
+        newpath()
+        for i in 1:teeth
+            for (f, r) in ((0.3, rroot), (0.3, rtip), (0.7, rtip), (0.85, rroot))
+                a = (i + f) * step
+                p = Point(r * cos(a), r * sin(a))
+                (i == 0 && f == 0.17) ? move(p) : line(p)
+            end
+        end
+        closepath()
+        do_action(action)
+    end
+end
+
 function squarefacet(r, ϕ, θ, delta)
     # ϕ is longitude, 0 is +x, π is -x
     # θ is latitude, 0 is North Pole, π is South Pole
@@ -54,43 +100,95 @@ function drawsphere(eyepos)
     return
 end
 
-function whiten(col::Colorant, f=0.5)
+function whiten(col::Colorant, f = 0.5)
     hsl = convert(HSL, col)
     h, s, l = hsl.h, hsl.s, hsl.l
     return convert(RGB, HSL(h, s, f))
 end
 
-function drawball(cpos, radius, col::Colorant;
-    fromlum=0.2,
-    tolum=0.9)
+function drawball(
+        cpos, radius, col::Colorant;
+        fromlum = 0.2,
+        tolum = 0.9
+    )
     gsave()
     for i in radius:-1:1
         sethue(whiten(col, rescale(i, radius, 1, fromlum, tolum)))
-        offset = rescale(i, radius, 0.5, 0, -radius/2)
-        circle(cpos + (offset, offset/2), i, :fill)
+        offset = rescale(i, radius, 0.5, 0, -radius / 2)
+        circle(cpos + (offset, offset / 2), i, :fill)
     end
-    grestore()
+    return grestore()
 end
 
-Drawing(600, 600, dirname(dirname(pathof(Almagest))) * "/docs/src/assets/logo.png")
-origin()
-helloworld()
-sethue("black")
-circle(O, 280, :clip)
-paint()
-sethue("gold")
-circle(O, 280, :stroke)
-eyepoint(100, 100, 1)
-perspective(100)
-setline(2)
-drawsphere(eyepoint())
+println("\n\n")
+function main()
+    Drawing(600, 600, dirname(dirname(pathof(Almagest))) * "/docs/src/assets/logo.png")
+    origin()
+    helloworld()
+    sethue("black")
+    circle(O, 280, :clip)
+    paint()
+    sethue("gold")
+    circle(O, 280, :stroke)
+    eyepoint(100, 100, 1)
+    perspective(100)
+    setline(2)
+    drawsphere(eyepoint())
 
-clipreset()
+    clipreset()
 
-pts = ngon(O, 350, 4, π/4, vertices=true)
-for i in 1:4
-    sethue([Luxor.julia_red, Luxor.julia_purple, Luxor.julia_blue, Luxor.julia_green][i])
-    drawball(pts[i], 45, getcolor())
+    colors = [ Luxor.julia_purple, Luxor.julia_red,Luxor.julia_green, Luxor.julia_blue]
+    # make positions
+    n_smallest = 16
+    m = 4
+    setline(2)
+    #smaller m gives more, finer teeth
+    pts = ngon(O + (0, 60), 80, 4, π/2, vertices = true)
+    pts[2] = pts[2] + (0, -40)
+    @layer begin
+        sethue("gold2")
+        d = distance(pts[1], pts[2])
+        gear(
+            pts[1],  # center
+            d/2,     # radius
+            100 / m, # nteeth
+            action = :fillpreserve,
+            rotation = π - π / (100 / m)
+        )
+        sethue("black")
+        strokepath()
+        
+        
+        sethue("gold2")
+        gear(
+            pts[2],
+            d/2,
+            100 / m,
+            action = :fillpreserve,
+            rotation = π - π / (100 / m)
+        )
+        sethue("black")
+        strokepath()
+
+         sethue("gold2")
+        gear(
+            pts[3],
+            d/2,
+            100 / m,
+            action = :fillpreserve,
+            rotation = π - π / (100 / m)
+        )
+        sethue("black")
+        strokepath()
+
+        for i in eachindex(pts[1:3])
+        sethue(colors[i])
+        drawball(pts[i], 50, getcolor())
+        end
+    end
+
+    finish()
+    return preview()
 end
-finish()
-preview()
+
+main()

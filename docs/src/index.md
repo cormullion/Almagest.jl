@@ -5,7 +5,7 @@ layout: home
 
 hero:
   name: Almagest.jl
-  text: various astronomical algorithms for finding positions of solar system bodies
+  text: some astronomical algorithms for finding positions of solar system bodies
   tagline: astronomical algorithms
   actions:
     - theme: brand
@@ -72,9 +72,9 @@ features:
 
 ## About this package
 
-The Almagest.jl package provides Astronomical algorithms for finding out sun positions, moon phases, planet positions, and similar. It implements the formulae published by Jean Meeus, the famouse Belgian meteorologist and Astronomer, and an well-known expert in celestial mechanics, spherical Astronomy, and mathematical Astronomy since the 1970s.
+The Almagest.jl package provides astronomical algorithms for finding out sun positions, moon phases, planet positions, and similar. It implements the formulae published by Jean Meeus, the famouse Belgian meteorologist and astronomer, and a well-known expert in celestial mechanics, spherical astronomy, and mathematical astronomy since the 1970s.
 
-The Julia code in this package was written in 2014 as my first project using the new-ish Julia language, then on version 0.2 and 0.3. It continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy! 
+The Julia code in this package was written in 2014 as my first project using the new-ish Julia language, which was then on version 0.2 and 0.3. The code continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy though!
 
 ## Quickstart
 
@@ -162,4 +162,12 @@ The result (in UTC) are pretty close to [NASA Skycal](https://eclipse.gsfc.nasa.
 |2027-11-14T03:25:52|... 03:26|
 |2027-12-13T16:08:47|... 16:09|
 ```
+
+note !!!
+
+    The package name "Almagest" is a reference to the famous Almagest, an astronomical manual written nearly 2000 years ago by Claudius Ptolemaeus (Ptolemy), a Greek-Egyptian astronomer, mathematician, and geographer who lived in Alexandria. It was the basic guide to astronomical calculations for all Islamic and European astronomers until the beginning of the 17th century. The Almagest assumed a geocentric spherical cosmos and introduces the necessary trigonometry, along with a trigonometry table, that allowed Ptolemy explain and predict the motions of the Sun, Moon, planets, and stars.
+    
+    Ptolemy proposed detailed geometric models for the motion of the five planets visible to the naked eye, together with tables for predicting their positions at any given time. Unfortunately, the Almagest wasn't scientifically correct in many ways, but it did serve as a foundation that could be studied, improved, and challenged by subsequent scholars.
+    
+    Nicolaus Copernicus studied Ptolemy’s Almagest and drew on its mathematical astronomy, and then challenged its Earth-centered model. His **De revolutionibus** followed the Almagest’s structure but placed the Sun near the center and treated Earth as a moving planet.
 

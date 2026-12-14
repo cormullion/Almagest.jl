@@ -11,17 +11,7 @@ This module provies astronomical algorithms for finding out sun positions, moon 
 
 The Julia code in this package was written in 2014, just after I started learning Julia, for versions 0.2 and 0.3. It continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy! 
 
-For a comprehensive library of Astronomical routines, visit [JuliaAstro/AstroLib](https://github.com/JuliaAstro/AstroLib.jl).
-
-note !!!
-
-    The name Almagest is a reference to the famous Almagest, an astronomical manual written nearly 2000 years ago by Claudius Ptolemaeus (Ptolemy), a Greek-Egyptian astronomer, mathematician, and geographer who lived in Alexandria. It was the basic guide for all Islamic and European astronomers until the beginning of the 17th century. The Almagest assumes a geocentric spherical cosmos and introduces the necessary trigonometry, along with a trigonometry table, that allowed Ptolemy explain and predict the motions of the Sun, Moon, planets, and stars.
-    
-    He proposed detailed geometric models for the motion of the five planets visible to the naked eye, together with tables for predicting their positions at any given time. 
-    
-    The Almagest wasn't scientifically correct in many ways, but it served as a foundation that could be studied, improved, and challenged.
-    
-    Nicolaus Copernicus studied Ptolemy’s Almagest and drew on its mathematical astronomy, while challenging its Earth-centered model. His De revolutionibus followed the Almagest’s structure but placed the Sun near the center and treated Earth as a moving planet.
+For a comprehensive library of stronomical routines, visit [JuliaAstro/AstroLib](https://github.com/JuliaAstro/AstroLib.jl).
 
 ## Usage
 
