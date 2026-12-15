@@ -45,7 +45,7 @@ The sun and moon are both are in the south-west and, unusually, in the same posi
 
 ## Analemma
 
-Find the position in the sky of the sun at noon for every day in the year 2027. As seen from Heidelberg, in Germany, which has coordinates 49°25′N 08°43′E .
+Find the position in the sky of the sun at noon for every day in the year 2027, as seen from Heidelberg, in Germany, which has coordinates 49°25′N 08°43′E. This example is based on an [idea](https://giordano.github.io/blog/2017-11-12-analemma/) by Julia wizard Mosè Giordano.
 
 ```@example lineplot
 using Almagest, Dates, TimeZones, UnicodePlots

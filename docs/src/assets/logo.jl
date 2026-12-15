@@ -6,7 +6,7 @@ struct Facet
     color::Int64
 end
 
-using Luxor
+sun_image =  dirname(dirname(pathof(Almagest))) * "/docs/src/assets/sun-watercolour.png"
 
 """
     gear(pos, radius, teeth; action = :fill)
@@ -37,11 +37,11 @@ function gear(
         rotate(rotation)
         m = 2radius / teeth       # tooth size; must match between meshing gears
         rtip = radius + m            # tips stand m above the pitch circle
-        rroot = radius - 1.3m        # roots sit 1.25m below it (gives clearance)
+        rroot = radius - 1.5m        # roots sit below it (gives clearance)
         step = 2π / teeth
         newpath()
         for i in 1:teeth
-            for (f, r) in ((0.3, rroot), (0.3, rtip), (0.7, rtip), (0.85, rroot))
+            for (f, r) in ((0.2, rroot), (0.45, rtip), (0.55, rtip), (0.8, rroot))
                 a = (i + f) * step
                 p = Point(r * cos(a), r * sin(a))
                 (i == 0 && f == 0.17) ? move(p) : line(p)
@@ -132,61 +132,71 @@ function main()
     circle(O, 280, :stroke)
     eyepoint(100, 100, 1)
     perspective(100)
-    setline(2)
+    setline(1.3)
     drawsphere(eyepoint())
 
     clipreset()
 
-    colors = [ Luxor.julia_purple, Luxor.julia_red,Luxor.julia_green, Luxor.julia_blue]
+    colors = [Luxor.julia_red, Luxor.julia_green, Luxor.julia_purple, Luxor.julia_blue]
+    sizes = [62, 45, 62]
     # make positions
-    n_smallest = 16
-    m = 4
+    m = 3
     setline(2)
     #smaller m gives more, finer teeth
-    pts = ngon(O + (0, 60), 80, 4, π/2, vertices = true)
-    pts[2] = pts[2] + (0, -40)
+    pts = ngon(O + (0, 60), 110, 3, π / 6, vertices = true)
+    d = floor(distance(pts[1], pts[2])/2) - 20
+    pts[2] = pts[2] + (0, 80)
     @layer begin
         sethue("gold2")
-        d = distance(pts[1], pts[2])
         gear(
-            pts[1],  # center
-            d/2,     # radius
-            100 / m, # nteeth
+            pts[1], # center
+            d ,     # radius
+            d / m,  # nteeth
             action = :fillpreserve,
-            rotation = π - π / (100 / m)
+            rotation = 0
         )
         sethue("black")
         strokepath()
-        
-        
+
+
         sethue("gold2")
         gear(
             pts[2],
-            d/2,
-            100 / m,
+            d/1.3,
+            (d/1.3) / m,
             action = :fillpreserve,
-            rotation = π - π / (100 / m)
+            rotation = π - π/( (d/1.3) / m)
         )
         sethue("black")
         strokepath()
 
-         sethue("gold2")
+        sethue("gold2")
+
         gear(
             pts[3],
-            d/2,
-            100 / m,
+            d ,
+            d / m,
             action = :fillpreserve,
-            rotation = π - π / (100 / m)
+            rotation = -π/( (d / m))
         )
         sethue("black")
         strokepath()
 
-        for i in eachindex(pts[1:3])
-        sethue(colors[i])
-        drawball(pts[i], 50, getcolor())
+        for i in eachindex(pts)
+            sethue(colors[i])
+            drawball(pts[i], sizes[i], getcolor())
         end
     end
 
+
+    @layer begin
+        img = readpng(sun_image)
+        scale(0.9)
+        translate(O + (0, -160))
+        sethue("gold2")
+        circle(O, 100, :fill)
+        placeimage(img, O, centered=true, 0.7)
+    end
     finish()
     return preview()
 end
