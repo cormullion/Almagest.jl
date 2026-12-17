@@ -120,6 +120,26 @@ function drawball(
     return grestore()
 end
 
+function rim(pos, radius, steps)
+    K = steps
+    return @layer begin
+        translate(pos)
+        circlepath(O, radius, reversepath = false, :path)
+        move(polar(radius, 0))
+        for θ in range(0, 2π - 2π / K, length = K)
+            @layer begin
+                spoint = polar(radius - 15, θ)
+                epoint = polar(radius - 15, θ + 2π / K)
+                translate(midpoint(spoint, epoint))
+                rotate(slope(spoint, epoint))
+                arc(O, 12, π, 0, :path)
+            end
+        end
+        closepath()
+        fillpath()
+    end
+end
+
 println("\n\n")
 function main()
     Drawing(600, 600, dirname(dirname(pathof(Almagest))) * "/docs/src/assets/logo.png")
@@ -128,7 +148,9 @@ function main()
     sethue("black")
     circle(O, 280, :clip)
     paint()
-    sethue("gold")
+    sethue("gold2")
+
+    rim(O, 280, 60)
     circle(O, 280, :stroke)
     eyepoint(100, 100, 1)
     perspective(100)
