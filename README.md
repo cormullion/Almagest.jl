@@ -1,5 +1,7 @@
 # Almagest.jl
 
+![social media preview](docs/src/assets/almagest-social-media-preview.png)
+
 | **Documentation**                                  | **Build Status**                          | **Tests and Coverage**          |
 |:--------------------------------------------------:|:-----------------------------------------:|:-------------------------------:|
 | [![][docs-stable-img]][docs-stable-url]            | [![Build Status][ci-img]][ci-url]         | [![][codecov-img]][codecov-url] |

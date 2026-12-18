@@ -66,15 +66,18 @@ Convert a date in the Julian or Gregorian calendars to the Julian Day Number
 Parameters:
 
 - yr        : year
+
 - mo        : month
+
 - day       : day, may be fractional
+
 - gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
 
 Return:
+
 - jd        : julian day number
 
-presumably returns midday time, since Julian days start at noon?
-
+(Presumably returns midday time, since Julian days start at noon?)
 """
 function cal_to_jd(yr, mo, day, gregorian = true)
     a = floor(Integer, (14 - mo) / 12)
@@ -110,8 +113,10 @@ cal_to_jd(DateTime(2026, 12, 9, 13, 17, 30, 500))
 """
 function cal_to_jd(dt::DateTime, gregorian = true)
     seconds = Dates.second(dt) + Dates.millisecond(dt) / 1000
-    return date_to_jd(Dates.year(dt), Dates.month(dt), Dates.day(dt),
-                      Dates.hour(dt), Dates.minute(dt), seconds, gregorian)
+    return date_to_jd(
+        Dates.year(dt), Dates.month(dt), Dates.day(dt),
+        Dates.hour(dt), Dates.minute(dt), seconds, gregorian
+    )
 end
 
 """
@@ -126,6 +131,7 @@ end
 """
     jd_to_date(jd, gregorian=true)
 
+Convert Julian date to (year, month, day, h, m, s) date.
 Be careful as this doesn't take into account the current Daylight Savings Time.
 """
 function jd_to_date(jd, gregorian = true)
@@ -138,20 +144,23 @@ end
 """
     jd_to_cal(jd, gregorian=true)
 
-Convert a Julian day number to a date in the Julian or Gregorian calendars.
+Convert a Julian date to a date (year, month, d) in the
+Julian or Gregorian calendars.
 
 Parameters:
 
 - jd        : Julian Day number
+
 - gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
 
-Return:
+Return a tuple (year, month, day):
 
 - year
+
 - month
+
 - day (may be fractional)
 
-Return a tuple (year, month, day).
 """
 function jd_to_cal(jd, gregorian = true)
     (F, Z) = modf(jd + 0.5)
@@ -207,13 +216,18 @@ end
 Convert a date in the Julian or Gregorian calendars to day of the year (Meeus 7.1).
 
 Parameters:
-    yr        : year
-    mo        : month
-    day       : day
-    gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
+
+-    yr        : year
+
+-    mo        : month
+
+-    day       : day
+
+-    gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
 
 Return:
-    day number : 1 = Jan 1...365 (or 366 for leap years) = Dec 31.
+
+- day number : 1 = Jan 1...365 (or 366 for leap years) = Dec 31.
 """
 function cal_to_day_of_year(yr, mo, dy, gregorian = true)
     if gregorian == false
@@ -234,13 +248,14 @@ end
 Convert a day of year number to a month and day in the Julian or Gregorian calendars.
 
 Parameters:
-    yr        : year
-    N        : day of year, 1..365 (or 366 for leap years)
-    gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
+-     yr        : year
+-     N        : day of year, 1..365 (or 366 for leap years)
+-     gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
 
 Return:
-    month
-    day
+
+- month
+- day
 """
 function day_of_year_to_cal(yr, N, gregorian = true)
     if is_leap_year(yr, gregorian)
@@ -263,12 +278,15 @@ end
 Return the date of Jewish Pesach for a year in the Julian or Gregorian calendars.
 
 Parameters:
-    yr        : Christian-era year in which Pesach falls (eg 1990)
-    gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
+
+- yr        : Christian-era year in which Pesach falls (eg 1990)
+
+-  gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
 
 Return:
-    month
-    day
+
+- month
+- day
 
 Meeus - chapter 9
 "Jewish Easter, or Pesach, always falls on 15 Nisan."
@@ -342,13 +360,17 @@ end
 Converts a date in the moslem calendar to a date in the Christian calendar
 Meeus - chapter 9
 
-Input: h - moslem yearhe christian year
-       m - moslem month number
-       d - moslem day
-Returns: yr, month, day in the christian calendar
+Input: 
+- h - moslem year
 
-This function will return meaningless results if called with a date earlier than
-622, July 16th
+- m - moslem month number
+
+- d - moslem day
+
+Returns: (yr, month, day) in the christian calendar
+
+This function will return meaningless results if called with
+a date earlier than 622, July 16th.
 """
 function moslem_to_christian(h, m, d)
     N = d + floor(Integer, 29.5001 * (m - 1) + 0.99)
@@ -403,7 +425,7 @@ end
 """
     christian_to_moslem(X, M, D, gregorian=true)
 
-Convert a date from the Christian calendar to the Muslim calendar.
+Convert a date from the christian calendar to the moslem calendar.
 Use Gregorian calendar (`true`) or not (`false`).
 """
 function christian_to_moslem(X, M, D, gregorian = true)
@@ -485,16 +507,15 @@ end
 Return the date of Western ecclesiastical Easter for a year in the Julian or Gregorian calendars.
 
 Parameters:
-    yr        : year
-    gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
+
+- yr        : year
+- gregorian : if True, use Gregorian calendar, else use Julian calendar (default: True)
 
 Return:
-    month
-    day
 
-Julian formula found in Meeus.
+- month
 
-Gregorian formula taken from Wikipedia (for the formula published in Nature, April 20th, 1876)
+- day
 """
 function easter(yr, gregorian = true)
     yr = floor(Integer, yr)
@@ -533,11 +554,11 @@ Return the day of week for a Julian Day Number.
 The Julian Day Number must be for 0h UT.
 
 Parameters:
-    jd : Julian Day number
+- jd : Julian Day number
 
 Return:
-    day of week: 0 = Sunday...6 = Saturday.
 
+- day of week: 0 = Sunday...6 = Saturday.
 """
 function jd_to_day_of_week(jd)
     i = jd + 1.5
@@ -551,13 +572,16 @@ Is this instant within the Daylight Savings Time period
 
 # for Europe: last sunday of march 1:00UTC to last sunday of october 1:00UTC
 
-if daylight_timezone_name is false, the function always returns false.
+if global `daylight_timezone_name` is `""`, the function always
+returns false.
 
 Parameters:
-    jd : Julian Day number representing an instant in Universal Time
 
-Return:
-    True if Daylight Savings Time is in effect, False otherwise.
+- jd : Julian Day number representing an instant in Universal Time
+
+Return: 
+
+- True if Daylight Savings Time is in effect, False otherwise.
 """
 function is_dst(jd::Float64)
     global daylight_timezone_name
@@ -600,10 +624,12 @@ end
 Return the number of Julian centuries since J2000.0
 
 Parameters:
-    jd : Julian Day number
+
+- jd : Julian Day number
 
 Return:
-    Julian centuries
+
+- Julian centuries
 """
 function jd_to_jcent(jd)
     return (jd - 2451545.0) / 36525.0
@@ -618,7 +644,7 @@ Timezones are currently not done - everything's in UTC.
 
 The general format is:
 
-    YYYY-MMM-DD HH:MM:SS ZZZ
+`YYYY-MMM-DD HH:MM:SS ZZZ`
 
 Truncate the time value to seconds, minutes, hours or days as
 indicated. if level = "day", don't print the time zone string.
@@ -627,13 +653,15 @@ Pass an empty string ("", the default) for zone if you want to do
 your own zone formatting in the calling module.
 
 Parameters:
-    jd    : Julian Day number
-    zone  : Time zone string (default = "")
-    level : "day" or "hour" or "minute" or "second" (default = "second")
+
+-    jd    : Julian Day number
+-    zone  : Time zone string (default = "")
+-    level : "day" or "hour" or "minute" or "second" (default = "second")
 
 Return:
-    formatted date/time string
 
+-    formatted date/time string: 
+(`Dates.DateFormat("e, dd u yyyy HH:MM:SS")`)
 """
 function lt_to_str(jd, zone = "", level = "second")
     (yr, mon, day) = jd_to_cal(jd)
@@ -665,14 +693,16 @@ Convert universal time in Julian Days to a time.
 Include Daylight Savings Time offset, if any.
 
 Parameters:
-    jd : Julian Day number, universal time
+
+- jd : Julian Day number, universal time
 
 Return:
-    Julian Day number, time
-    zone string of the zone used for the conversion
 
-not yet doing time zones... :(
+- Julian Day number, 
 
+- time zone string of the zone used for the conversion
+
+TODO: time zones not yet implmented
 """
 function ut_to_lt(jd)
     global daylight_timezone_name, daylight_timezone_offset, standard_timezone_name, standard_timezone_offset

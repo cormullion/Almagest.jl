@@ -211,20 +211,22 @@ When we need all three dimensions it is more efficient to combine the
 calculations in one routine.
 
 Parameters:
-    jd : Julian Day in dynamical time
+
+- jd : Julian Day in dynamical time
 
 Returns:
-    geocentric longitude in radians
-    geocentric latitude in radians
-    radius in km, Earth's center to Moon's center
 
+- geocentric longitude in radians
+
+- geocentric latitude in radians
+
+- radius in km, Earth's center to Moon's center
 """
 function moon_dimension3(jd)
     T = jd_to_jcent(jd)
     L1, D, M, M1, F, A1, A2, A3, E, E2 = moon_constants(T)
 
     # longitude and radius
-
     lsum = 0.0
     rsum = 0.0
     for v in moon_table_a
@@ -240,9 +242,7 @@ function moon_dimension3(jd)
         lsum = lsum + tl * sin(arg)
         rsum = rsum + tr * cos(arg)
     end
-    #
     # latitude
-    #
     bsum = 0.0
     for v in moon_table_b
         (tD, tM, tM1, tF, tb) = v
@@ -277,8 +277,7 @@ end
 
 Return the geocentric ecliptic longitude in radians.
 
-A subset of the logic in moon_dimension3()
-
+A subset of the logic in `moon_dimension3()`
 """
 function moon_longitude(jd)
     T = jd_to_jcent(jd)
@@ -307,7 +306,7 @@ end
     moon_latitude(jd)
 
 Return the geocentric ecliptic latitude in radians.
- A subset of the logic in moon_dimension3()
+A subset of the logic in `moon_dimension3()`
 
 """
 function moon_latitude(jd)
@@ -369,13 +368,18 @@ end
 Return one of geocentric ecliptic longitude, latitude and radius.
 
 Parameters:
-    jd : Julian Day in dynamical time
-    dim : "L" (longitude") or "B" (latitude) or "R" (radius)
+
+- jd : Julian Day in dynamical time
+
+- dim : "L" (longitude") or "B" (latitude) or "R" (radius)
 
 Returns:
-    longitude in radians or
-    latitude in radians or
-    radius in km, Earth's center to Moon's center
+
+- longitude in radians or
+
+- latitude in radians or
+
+- radius in km, Earth's center to Moon's center
 """
 function moon_dimension(jd, dim)
     if dim == "L"
@@ -393,23 +397,27 @@ end
 """
     moon_age_location(jd)
 
-Simple moon phase calculator adapted from the basic program found at
+Simple moon phase calculator adapted from the basic program
+found at
 http://www.skyandtelescope.com/resources/software/3304911.html.
 This function helps anyone who needs to know the Moon's
 phase (age), distance, and position along the ecliptic on
-any date within several thousand years in the past or future.
-To illustrate its application, Bradley Schaefer applied it
-to a number of famous events influenced by the Moon in
-World War II.  His article appeared in Sky & Telescope for
-April 1994, page 86.
+any date within several thousand years in the past or
+future. To illustrate its application, Bradley Schaefer
+applied it to a number of famous events influenced by the
+Moon in World War II.  His article appeared in Sky &
+Telescope for April 1994, page 86.
 
 Parameters:
-    jd : Julian Day
-Returns :
-    moon's age from new in days
-    distance from  anomalistic phase
-    ecliptic latitude
-    ecliptic longitude
+
+- jd : Julian Day
+
+Returns:
+
+- moon's age from new in days
+- distance from  anomalistic phase
+- ecliptic latitude
+- ecliptic longitude
 """
 function moon_age_location(jd)
     global earth_equ_radius
@@ -444,11 +452,15 @@ end
 Find the Julian Date of the nearest moon phase (new, 1st quarter, full, last quarter) to the given Julian date.
 
 Parameters:
-    jd : the required Julian Day in dynamical time
-    phase: integer between 0 and 3: 0-> new moon, 1-> first quarter, 2-> full moon, 3-> second quarter
-      defaulting to 0, new moon
-Returns :
-    the Julian Date for the type of moon phase asked
+
+- jd : the required Julian Day in dynamical time phase:
+    integer between 0 and 3: 0-> new moon, 1-> first
+      quarter, 2-> full moon, 3-> second quarter defaulting
+      to 0, new moon
+
+Returns:
+
+- the Julian Date for the type of moon phase asked
 
 [Meeus - chapter 49]
 """
@@ -595,13 +607,15 @@ end
 """
     moon_illuminated_fraction_high(jd)
 
-Compute the moon illuminated fraction and position's angle of the moon's bright limb
+Compute the moon illuminated fraction and position's angle
+of the moon's bright limb
 
 Parameters:
-            jd : Julian Day in dynamical time
 
-Returns :
-            f, a (fraction, angle)
+- jd : Julian Day in dynamical time
+
+Returns:
+- f, a (fraction, angle)
 
 [Meeus - chapter 48 or 49 depending on edition]
 """

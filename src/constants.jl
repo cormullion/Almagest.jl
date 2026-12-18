@@ -10,8 +10,6 @@ export
     standard_rst_altitude,
     sun_rst_altitude
 
-# Don't change these unless you are moving to a new universe.
-
 # Ratio of Earth's polar to equatorial radius.
 global earth_pol_to_equ_radius = 0.99664719
 

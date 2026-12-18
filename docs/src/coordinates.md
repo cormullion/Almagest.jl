@@ -6,31 +6,31 @@ to this for all details about what is going on in the code.
 
 ## Conventions
 
-Angles
+### Angles
 
 Angles are in radians, everywhere, unless a function name or argument says otherwise (`d_to_dms`, `dms_to_d` and `hangle_to_dec_deg` work in degrees).
 
-Right ascension
+### Right ascension
 
 - radians in `[0, 2π)`; 2π is 24 hours.
 
-Observer's longitude
+### Observer's longitude
 
 - positive east of Greenwich, negative west. Nice is `+7.27°`, London is `−0.1278°`.
 
-Observer's latitude
+### Observer's latitude
 
 - positive north, negative south
 
-Azimuth
+### Azimuth
 
 - measured from north, clockwise through east: 0 = N, π/2 = E, π = S, 3π/2 = W. (Actually Meeus defines azimuth from the south, westward. Almagest.jl measures azimuth from the north, so a Meeus azimuth `A` becomes `A + 180°`.)
 
-Hour angle `H`
+### Hour angle `H`
 
 - measured **westward from the meridian**: zero at transit, positive after transit.
 
-Distances 
+### Distances 
 
 - Astronomical units (AU) for planets and the Sun, kilometres for the Moon and for `geodesic_distance`.
 
@@ -87,7 +87,7 @@ ephemeris model                                    observer
 
 ## Celestial coordinates
 
-`ecl_to_equ(long, lat, obliquity)` → `(ra, dec)`
+### `ecl_to_equ(long, lat, obliquity)` → `(ra, dec)`
 
 Convert ecliptic coordinates to equatorial coordinates. Returns right ascension in `[0, 2π)` and declination in `[−π/2, π/2]`, both in radians.
 
@@ -101,7 +101,7 @@ rad2deg(ra) / 15     # => 7.755263  (7h 45m 18.95s)
 rad2deg(dec)         # => 28.026183  (+28° 01′ 34.26″)
 ```
 
-`equ_to_ecl(ra, declin, obliquity)` → `(long, lat)`
+### `equ_to_ecl(ra, declin, obliquity)` → `(long, lat)`
 
 The inverse of `ecl_to_equ` [Meeus-1998: equations 13.1, 13.2].
 Longitude is returned in `[0, 2π)`. Latitude is in `[−π/2, π/2]`.
@@ -111,7 +111,7 @@ long, lat = equ_to_ecl(ra, dec, eps)
 rad2deg(long), rad2deg(lat)     # => (113.215630, 6.684170)
 ```
 
-`equ_to_horiz(H, decl)` → `(azimuth, altitude)`
+### `equ_to_horiz(H, decl)` → `(azimuth, altitude)`
 
 Convert hour angle and declination to horizontal coordinates for the observer at their latitude.
 
@@ -125,7 +125,7 @@ rad2deg(az)     # => 248.0337   (Meeus: 68.0337° from the south)
 rad2deg(alt)    # => 15.1249
 ```
 
-`geocentric_to_topocentric(phi, H, L, ra, decl, d, jd)` → `(ra′, decl′)`
+### `geocentric_to_topocentric(phi, H, L, ra, decl, d, jd)` → `(ra′, decl′)`
 
 Convert geocentric equatorial coordinates to topocentric ones, correcting for 
 **diurnal parallax** [Meeus-1998: equations 40.2, 40.3].
@@ -160,11 +160,12 @@ rad2deg(dec)         # => -15.7750  (−15° 46′ 30″)
 
 ## Observer and the Earth's shape
 
-`set_latitude(lat)` and `set_longitude(long)`
+### `set_latitude(lat)` and `set_longitude(long)`
 
 Set the observer's position.
 
 - `set_latitude(lat)`: radians, positive north.
+
 - `set_longitude(long)`: radians, positive east of Greenwich.
 
 ```julia
@@ -176,7 +177,7 @@ set_longitude(deg2rad(dms_to_d(-71, 3, 28))) # Boston USA
 
 Read the currently set values with `get_latitude()` and `get_longitude()`.
 
-`geographical_to_geocentric_lat(phi, H)` → `(phi1, rho_sin, rho_cos)`
+### `geographical_to_geocentric_lat(phi, H)` → `(phi1, rho_sin, rho_cos)`
 
 Convert geographic (geodetic) latitude to geocentric latitude, and return the auxiliary quantities `ρ sin φ′` and `ρ cos φ′` used in parallax calculations. `phi` is the geographic latitude (radians), `H` is the altitude above sea level (metres).
 
@@ -189,7 +190,7 @@ rs, rc          # => (0.546861, 0.836339)
 
 The flattening and equatorial radius come from `earth_flattening` and the fixed value 6378140m. 
 
-`geodesic_distance(L1, B1, L2, B2)` → kilometres
+### `geodesic_distance(L1, B1, L2, B2)` → kilometres
 
 Distance between two points on the Earth's surface, accurate to roughly 50m.
 
@@ -233,20 +234,20 @@ Pass an explicit obliquity (usually `true_obliquity(jd)`) to `ecl_to_equ` and
 
 ## Ephemeris frames: from orbital models to the sky
 
-`vsop_to_fk5(jd, L, B)` → `(L′, B′)`
+### `vsop_to_fk5(jd, L, B)` → `(L′, B′)`
 
 Rotate VSOP87 ecliptic coordinates to the FK5 reference frame
 [Meeus-1998: p. 219].
 
 `jd` is dynamical time. `L` and `B` are in radians. The correction is small (about 0.09″ in longitude) but is needed to reach full VSOP87 precision.
 
-`vsop87d_dimension(jd, planet)` → `(L, B, R)`
+### `vsop87d_dimension(jd, planet)` → `(L, B, R)`
 
 Heliocentric ecliptic longitude, latitude (radians) and radius (AU) of a planet, for the mean equinox and ecliptic of date. `jd` is dynamical time.
 Valid planet names are `"Mercury"`, `"Venus"`, `"Earth"`, `"Mars"`,
 `"Jupiter"`, `"Saturn"`, `"Uranus"` and `"Neptune"`.
 
-`geocentric_planet(jd, planet, deltaPsi, epsilon, delta)` → `(ra, dec)`
+### `geocentric_planet(jd, planet, deltaPsi, epsilon, delta)` → `(ra, dec)`
 
 Apparent geocentric equatorial coordinates of a planet, corrected for
 light-time, FK5, nutation and aberration.
@@ -265,9 +266,9 @@ Raises an error if the light-time iteration does not converge in 30 steps.
 ra, dec = geocentric_planet(jd_tt, "Mars", nut_in_lon(jd_tt), true_obliquity(jd_tt), days_per_second)
 ```
 
-`sun_dimension3(jd)` → `(L, B, R)`
+### `sun_dimension3(jd)` → `(L, B, R)`
 
-Geocentric ecliptic longitude, latitude (radians) and distance (AU) of the Sun, computed as the Earth's heliocentric position reversed. `jd` is
+Find the geocentric ecliptic longitude, latitude (radians) and distance (AU) of the Sun, computed as the Earth's heliocentric position reversed. `jd` is
 dynamical time. To get apparent coordinates:
 
 ```julia
@@ -277,24 +278,24 @@ L, B = vsop_to_fk5(jd, L, B)
 ra, dec = ecl_to_equ(L, B, true_obliquity(jd))
 ```
 
-`aberration_low(R)` → radians
+### `aberration_low(R)` → radians
 
 Aberration correction to the Sun's longitude for distance `R` in AU
 [Meeus-1998: p. 164]. The result (about −20.5″) is added to the
 longitude.
 
-`rectangular_md(jd)` → `(X, Y, Z)`
+### `rectangular_md(jd)` → `(X, Y, Z)`
 
 The Sun's rectangular equatorial coordinates in AU, referred to the mean
 equinox of date. `jd` is dynamical time.
 
-`geocentric_pluto(jd)` → `(x, y, z)`
+### `geocentric_pluto(jd)` → `(x, y, z)`
 
 Geocentric rectangular coordinates of Pluto in AU, rotated to the J2000.0
 equatorial frame. `heliocentric_pluto(jd)` is its heliocentric
 (spherical) counterpart.
 
-`moon_dimension3(jd)` → `(long, lat, dist_km)`
+### `moon_dimension3(jd)` → `(long, lat, dist_km)`
 
 Geocentric ecliptic longitude and latitude (radians) and distance in
 **kilometres** from the simplified ELP-2000 series [Meeus-1998: chapter 47].
@@ -324,13 +325,13 @@ is outside the range. Use `interpolate_angle3` for angles in radians that may
 cross 0 or 2π (for example right ascensions of 359°, 0°, 1°). It handles the
 wrap-around via `diff_angle`.
 
-`quadratic_interpolation(x_list, y_list)` and `quadratic_roots(a, b, c)`
+### `quadratic_interpolation(x_list, y_list)` and `quadratic_roots(a, b, c)`
 
 `quadratic_interpolation` finds the least-squares quadratic `a x² + b x + c`
 through a list of points and returns `(a, b, c)`. `quadratic_roots` returns the two real roots, or
 `(false, false)` when there are none.
 
-`polynomial(coefficients, x)` and `@polynomial_horner(x, c0, c1, ...)`
+### `polynomial(coefficients, x)` and `@polynomial_horner(x, c0, c1, ...)`
 
 Evaluate `c0 + c1·x + c2·x² + ...`. `polynomial` takes the coefficients as a
 collection (constant term first). The macro `@polynomial_horner` expands at

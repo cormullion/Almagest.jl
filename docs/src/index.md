@@ -5,10 +5,10 @@ layout: home
 
 hero:
   name: Almagest.jl
-  text: astronomical algorithms for finding positions of solar system bodies
+  text: algorithms for exploring the solar system
   actions:
     - theme: brand
-      text: Basic sun and moon motion
+      text: sun and moon motions
       link: basicsunmoon
     - theme: alt
       text: View on GitHub
@@ -24,7 +24,7 @@ features:
       alt: sun and stars
       wrap: true
     title: Basic tasks
-    details: "find the position of the major and minor bodies in the solar system, for various locations on earth and for different times throughout history"
+    details: "find the position of the major and minor bodies in the solar system, for various locations on earth, and for different times throughout history"
     link: basicsunmoon
   - icon:
       light: /assets/icon-2.png
@@ -32,7 +32,7 @@ features:
       alt: colorful graphic
       wrap: true
     title: Moon
-    details: "as our moon orbits the earth, keep a track of its position and its phases, for different times and dates"
+    details: "as the moon orbits the earth, keep a track of its position and its phases, for different times and dates"
     link: coordinates
   - icon:
       light: /assets/icon-3.png
@@ -40,7 +40,7 @@ features:
       alt: text handling
       wrap: true
     title: Planets
-    details: "keep track of the nine planets as they wander through the night sky - with luck you'll be able to predict when and where they'll appear - including Pluto, of course!"
+    details: "watch the nine planets as they wander through the night sky - with luck you'll be able to predict when and where they'll appear"
     link: planets
 ---
 ```
@@ -49,18 +49,18 @@ features:
 
 The Almagest.jl package provides astronomical algorithms for finding out sun positions, moon phases, planet positions, and similar. It implements the formulae published by Jean Meeus, the famouse Belgian meteorologist and astronomer, and a well-known expert in celestial mechanics, spherical astronomy, and mathematical astronomy since the 1970s.
 
-The Julia code in this package was written in 2014 as my first project using the new-ish Julia language, which was then on version 0.2 and 0.3. The code continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy though!
+The Julia code in this package was written in 2014 as my first project using the then new-ish Julia language, versions 0.2 and 0.3. The code continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy though!
 
 ## Quickstart
 
 ### Sun positions
 
-This code finds the position of the sun for some times in Amsterdam:
+The following code finds the position of the sun for some times in Amsterdam:
 
-```julia
+```@example
 using Almagest, Dates
 
-times = collect(DateTime(2023, 6, 21, 10):Hour(1):DateTime(2023, 6, 21, 15));
+times = DateTime(2023, 6, 21, 10):Hour(1):DateTime(2023, 6, 21, 15)
 
 # Amsterdam: 52.3740°N, 4.8970°E
 set_latitude(deg2rad(52.3740))
@@ -68,7 +68,8 @@ set_latitude(deg2rad(52.3740))
 set_longitude(deg2rad(4.8970))
 
 for time in times
-    # find UT
+    # find UT 
+    jd_ut = cal_to_jd(time)
     jd = jd_ut + deltaT_seconds(jd_ut) / 86400
     # convert UT -> dynamical time
     jd_ut = Dates.datetime2julian(time)
@@ -96,7 +97,7 @@ for time in times
 end
 ```
 
-The results are in the following table, in the left column. The values in the right column are generated (and listed on the README.md page) by the excellent package [SolarPositions.jl](https://github.com/JuliaAlmagest/SolarPosition.jl), a professional astronomical library which probably includes more of the adjustments that are required for high-precision results.
+The results of this code are in the following table, in the left column. The values in the right column are generated (and listed on the README.md page) by the excellent package [SolarPositions.jl](https://github.com/JuliaAlmagest/SolarPosition.jl), a professional astronomical library which probably includes more of the adjustments that are required for high-precision results.
 
 |Almagest.jl|SolarPositions.jl|
 |---|----|

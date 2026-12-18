@@ -6,6 +6,8 @@ struct Facet
     color::Int64
 end
 
+col = HSL(48, 1, 0.71)
+
 sun_image =  dirname(dirname(pathof(Almagest))) * "/docs/src/assets/sun-watercolour.png"
 
 """
@@ -148,7 +150,7 @@ function main()
     sethue("black")
     circle(O, 280, :clip)
     paint()
-    sethue("gold2")
+    sethue(col)
 
     rim(O, 280, 60)
     circle(O, 280, :stroke)
@@ -169,7 +171,7 @@ function main()
     d = floor(distance(pts[1], pts[2])/2) - 20
     pts[2] = pts[2] + (0, 80)
     @layer begin
-        sethue("gold2")
+        sethue(col)
         gear(
             pts[1], # center
             d ,     # radius
@@ -181,7 +183,7 @@ function main()
         strokepath()
 
 
-        sethue("gold2")
+        sethue(col)
         gear(
             pts[2],
             d/1.3,
@@ -192,7 +194,7 @@ function main()
         sethue("black")
         strokepath()
 
-        sethue("gold2")
+        sethue(col)
 
         gear(
             pts[3],
@@ -215,7 +217,7 @@ function main()
         img = readpng(sun_image)
         scale(0.9)
         translate(O + (0, -160))
-        sethue("gold2")
+        sethue(col)
         circle(O, 100, :fill)
         placeimage(img, O, centered=true, 0.7)
     end

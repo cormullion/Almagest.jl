@@ -1,6 +1,6 @@
 # The Sun and Moon
 
-## Position of the Sun and Moon from Reykjavik, Iceland
+## The view from Reykjavik, Iceland
 
 Problem: find the positions of the Sun and Moon in the sky over Reykjavik, Iceland, at 17:48 UT on 12 August 2026.
 
@@ -40,13 +40,13 @@ for (name, az, alt) in (("Sun", az_sun, alt_sun), ("Moon", az_moon, alt_moon))
 end
 ```
 
-The sun and moon are both are in the south-west and, unusually, in the same position in the sky. This was the day of the total solar eclipse, which was visible from Reykjavik, Iceland. 
+The sun and moon are both are in the south-west and, unusually, in the same position in the sky. This was the day of the total solar eclipse - and the time of eclipse totality - which was visible from Reykjavik, Iceland.
 
 ## Analemma
 
 Find the position in the sky of the sun at noon for every day in the year 2027, as seen from Heidelberg, in Germany, which has coordinates 49°25′N 08°43′E. This example is based on an [idea](https://giordano.github.io/blog/2017-11-12-analemma/) by Julia wizard Mosè Giordano.
 
-```@example lineplot
+```@example
 using Almagest, Dates, TimeZones, UnicodePlots
 
 start_date = ZonedDateTime(2027, 1, 1, 12, 0, 0, tz"Europe/Berlin")
