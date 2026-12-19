@@ -11,13 +11,16 @@ Return the mean sidereal time at Greenwich.
 The Julian Day number must represent Universal Time.
 
 Parameters:
-    jd : Julian Day number
 
-Return:
-    sidereal time in radians (2pi radians = 24 hrs)
+- jd : Julian Day number
 
+Returns:
 
-```
+- sidereal time in radians (2pi radians = 24 hrs)
+
+Example
+
+```julia
 mean_sidereal_time_greenwich(Dates.datetime2julian(DateTime(1987, 4, 10, 0, 0, 0))) |>
     radianstime_to_fday |>
     fday_to_hms
@@ -42,10 +45,12 @@ Return the apparent sidereal time at Greenwich for `jd` Julian day.
 The Julian Day number must represent Universal Time.
 
 Parameters:
-    jd : Julian Day number
+
+- jd : Julian Day number
 
 Return:
-    sidereal time in radians (2pi radians = 24 hrs)
+
+- sidereal time in radians (2π radians = 24 hrs)
 """
 function apparent_sidereal_time_greenwich(jd)
     # Nutation in right ascension should be computed from the DT julian date
@@ -62,8 +67,11 @@ H, the local hour angle measured westwards from the South, can be calculated fro
 +`H = θ - α`, or `H = θ0 + L - α`, where:
 
 - θ is the local sidereal time
+
 - θ0 the sidereal time at Greenwich
+
 - L the observer's longitude (positive east from Greenwich)
+
 - α is the right ascension in radians
 """
 function local_hour_angle(ra, gst)

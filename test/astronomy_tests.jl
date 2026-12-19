@@ -105,11 +105,11 @@ arcsec(x) = rad2deg(x) * 3600
         @test a[2] ≈ b[2] atol=1e-4
     end
 
-    @testset "Almagestlogy: sign changes sensibly" begin
+    @testset "Astrology: sign changes sensibly" begin
         # Sun is in Aries around the March equinox and Capricorn in late December
-        @test Almagestlogy("Sun", cal_to_jd(2021, 4, 10)) == "Aries"
-        @test Almagestlogy("Sun", cal_to_jd(2021, 12, 31)) == "Capricorn"
-        @test Almagestlogy("Moon", 2451545.0) == "not available"
+        @test astrology("Sun", cal_to_jd(2021, 4, 10)) == "Aries"
+        @test astrology("Sun", cal_to_jd(2021, 12, 31)) == "Capricorn"
+        @test astrology("Moon", 2451545.0) == "not available"
     end
 
     @testset "Pluto (Meeus example 37.a, 1992 October 13 0h TD)" begin

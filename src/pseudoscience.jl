@@ -1,5 +1,5 @@
 export
-    Almagestlogy,
+    astrology,
     biorhythm
 
 """
@@ -7,14 +7,17 @@ export
 
 Some pseudoscience. Don't know where these come from, but they're quite funny.
 
-Return some biorhythm stuff
+Return some biorhythm stuff.
 
 Parameters:
-    jd_origin
-    jd_current
+
+- jd_origin
+
+- jd_current
 
 Return:
-    four biorhythms
+
+- four biorhythms: `(physical, emotional, intellectual, intuitive)`
 """
 function biorhythm(jd_origin, jd_current)
     pi2 = pi * 2
@@ -29,18 +32,20 @@ function biorhythm(jd_origin, jd_current)
 end
 
 """
-    Almagestlogy(body, jd)
+    astrology(body, jd)
 
-Return star sign for solar system body for a particular date
+Return star sign for solar system body for a particular date.
 
 Parameters:
-    body : "Sun" or planet, one of "Mercury", "Venus", "Earth", "Mars",
-        "Jupiter", "Saturn", "Uranus", "Neptune"
+
+- body : "Sun" or planet, one of "Mercury", "Venus",
+  "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"
 
 Return:
-    starsign: string of star sign
+
+- star sign as string
 """
-function Almagestlogy(body, jd)
+function astrology(body, jd)
     global days_per_second
     signs = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio",
     "Sagittarius", "Capricorn", "Aquarius", "Pisces"]

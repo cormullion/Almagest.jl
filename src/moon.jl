@@ -33,7 +33,7 @@ second edition, 1998, Willmann-Bell, Inc.
 
 # [Meeus-1998: table 47.A]
 #
-#    D, M, M1, F, l, r
+# D, M, M1, F, l, r
 
 moon_table_a = Array[
     [0,  0,  1,  0, 6288774, -20905355],
@@ -100,7 +100,6 @@ moon_table_a = Array[
 # [Meeus-1998: table 47.B]
 #
 #    D, M, M1, F, b
-
 moon_table_b = Array[
     [0,  0,  0,  1, 5128122],
     [0,  0,  1,  1,  280602],
@@ -164,7 +163,6 @@ moon_table_b = Array[
     [2, -2,  0,  1,     107]]
 
 # Meeus 47.6
-
 function eccent_E(T)
     E = polynomial([1.0, -0.002516, -0.0000074], T)
     E2 = E*E
@@ -172,7 +170,6 @@ function eccent_E(T)
 end
 
 # Calculate values required by several other functions
-
 function moon_constants(T)
     # Constant terms.
     _kL1 = [deg2rad(218.3164477), deg2rad(481267.88123421), deg2rad(-0.0015786), deg2rad( 1.0/  538841), deg2rad(-1.0/ 65194000)]
@@ -306,8 +303,7 @@ end
     moon_latitude(jd)
 
 Return the geocentric ecliptic latitude in radians.
-A subset of the logic in `moon_dimension3()`
-
+A subset of the logic in `moon_dimension3()`.
 """
 function moon_latitude(jd)
     T = jd_to_jcent(jd)
@@ -341,7 +337,7 @@ end
 
 Return the geocentric radius in km.
 
-A subset of the logic in moon_dimension3()
+A subset of the logic in moon_dimension3().
 """
 function moon_radius(jd)
     T = jd_to_jcent(jd)
@@ -415,8 +411,11 @@ Parameters:
 Returns:
 
 - moon's age from new in days
+
 - distance from  anomalistic phase
+
 - ecliptic latitude
+
 - ecliptic longitude
 """
 function moon_age_location(jd)
@@ -454,9 +453,16 @@ Find the Julian Date of the nearest moon phase (new, 1st quarter, full, last qua
 Parameters:
 
 - jd : the required Julian Day in dynamical time phase:
-    integer between 0 and 3: 0-> new moon, 1-> first
-      quarter, 2-> full moon, 3-> second quarter defaulting
-      to 0, new moon
+
+It's an integer between 0 and 3 (default is 0): 
+
+- 0 -> new moon
+
+- 1 -> first quarter
+
+- 2 -> full moon
+
+- 3 -> second quarter 
 
 Returns:
 
@@ -607,15 +613,23 @@ end
 """
     moon_illuminated_fraction_high(jd)
 
-Compute the moon illuminated fraction and position's angle
-of the moon's bright limb
+Compute the moon's illuminated fraction and the position angle
+of the moon's bright limb.
 
 Parameters:
 
 - jd : Julian Day in dynamical time
 
 Returns:
-- f, a (fraction, angle)
+
+- f, (fraction, angle)
+
+Example
+
+```julia
+julia> datetime2julian(Dates.now()) |>  moon_illuminated_fraction_high
+(0.7392460483280707, 4.378770767767558)
+```
 
 [Meeus - chapter 48 or 49 depending on edition]
 """
@@ -639,7 +653,15 @@ end
 """
     moon_illuminated_fraction_low(jd)
 
-Same as above - lower precision. Simpler algorithm. Does not return the angle of the bright limb
+Compute the moon's illuminated fraction, but at lower precision than `moon_illuminated_fraction_high(jd)`.
+
+Parameters:
+
+- jd : Julian Day in dynamical time
+
+Returns:
+
+- fraction
 """
 function moon_illuminated_fraction_low(jd)
     T = jd_to_jcent(jd)
@@ -655,16 +677,20 @@ function moon_illuminated_fraction_low(jd)
     k = (1 + cos(deg2rad(i)))/2
     return (round(k, digits=2))
 end
+
 """
     moon_mean_ascending_node_longitude(jd)
 
-Returns the longitude of the mean ascending node and of the mean perigee of the moon
+Returns the longitude of the mean ascending node and of the
+mean perigee of the moon
 
-Parameters:
-    jd: Julian day (dynamical time)
+Parameters: 
 
-Returns
-    mean ascending node or mean perigee longitude in radians
+- jd: Julian day (dynamical time)
+
+Returns:
+
+- mean ascending node or mean perigee longitude in radians
 """
 function moon_mean_ascending_node_longitude(jd)
     _O = [125.0445479, -1934.1362891, 0.0020754, 1/467441, -1/60616000]
@@ -704,15 +730,32 @@ end
 """
     moon_apogee_perigee_time_low(jd, apo_nperi)
 
-Returns the jd for apogee of perigee, and the corresponding equatorial horizontal parallax
+Returns the Julian date for the apogee or perigee, and the corresponding
+equatorial horizontal parallax.
 
-Parameters:
-    jd: Julian day (dynamical time)
-    apo_nperi : 1 for an apogee, 0 for a perigee
+Parameters: 
+
+- jd: Julian day (dynamical time) 
+
+- apo_nperi: 
+
+  - 1 for an apogee 
+  - 0 for a perigee
 
 Returns
-    jd for apogee or perigee
-    parallax in seconds
+
+- jd for apogee or perigee
+- parallax in seconds
+
+Example
+
+```julia
+julia> moon_apogee_perigee_time_low(datetime2julian(Dates.now()), 0)
+(2.4613988547e6, 3688.655)
+
+julia> moon_apogee_perigee_time_low(datetime2julian(Dates.now()), 1)
+(2.4613857826e6, 3237.144)
+```
 """
 function moon_apogee_perigee_time_low(jd, apo_nperi)
     (yr, mo, d) = jd_to_cal(jd)
@@ -928,7 +971,7 @@ end
 """
     moon_horizontal_parallax(jd)
 
-Calculate moon's horizontal parallax.
+Calculate the moon's horizontal parallax.
 """
 function moon_horizontal_parallax(jd)
     global earth_equ_radius
@@ -942,10 +985,18 @@ end
 Passage of the moon through the nodes
 
 Parameter
-    - jd: julian date
-    - desc_not_asc: 0 for the ascending node, 1 for the descending node
+
+- jd: julian date
+
+- desc_not_asc: 
+
+  - 0 for the ascending node
+  
+  - 1 for the descending node
+
 Returns
-    - julian day of the closer passage through the node
+
+- Julian day of the closer passage through the node
 """
 function moon_node(jd, desc_not_asc)
     (yr, mo, d) = jd_to_cal(jd)
@@ -1009,14 +1060,25 @@ end
 """
     lunation(jd, system=false)
 
-Returns the lunation number
+Returns the lunation number.
 
 Parameters
-   - JD julian date (DT or UTC)
-   - System can be "brown" (from the first 1923 new moon), "meeus" ( from the first 2000 new moon)
-      "islamic" (from the beginning of islamic calendar) or "goldstein" (Goldstein system)
+
+- JD julian date (DT or UTC)
+
+- System can be 
+
+    - "brown" (from the first 1923 new moon), 
+
+    - "meeus" (from the first 2000 new moon) 
+    
+    - "islamic" (from the beginning of islamic calendar)
+    
+    - "goldstein" (Goldstein system)
+
 Returns
-   - The lunation number
+
+    - the lunation number
 """
 function lunation(jd, system=false)
     if system == false
@@ -1041,7 +1103,6 @@ function lunation(jd, system=false)
     else
         n = ceil((jdf2 - 2423436.6120014)/29.53058853)
     end
-
     if system == "brown"
         return n
     end
@@ -1060,20 +1121,24 @@ end
 """
     moon_altitude(jd)
 
-Returns the moon's altitude at time JD
+Returns the moon's altitude at the Julian date `jd`.
 
 Parameters
+
    - JD julian date
 
 Returns
+
    - altitude in radians
 """
 function moon_altitude(jd)
-    global longitude
-    (l, b, r)   = moon_dimension3(jd) # geocentric longitude in radians, geocentric latitude in radians, radius in km
+    # l geocentric longitude in radians, 
+    # b geocentric latitude in radians, 
+    # r radius in km
+    (l, b, r)   = moon_dimension3(jd) 
     o           = true_obliquity(jd)
     (ra, de)    = ecl_to_equ(l, b, o)
-    H           = apparent_sidereal_time_greenwich(jd) + longitude - ra
+    H           = apparent_sidereal_time_greenwich(jd) + get_longitude() - ra
     (A, h)      = equ_to_horiz(H, de) # azi/alt
     # h = h + 0.7275 * moon_horizontal_parallax(jd) - deg2rad(34/60) -- Semi-diameter of the moon
     # TODO moon_altitude() - add effect of atmospheric refraction
@@ -1085,11 +1150,7 @@ end
 
 Rising and setting time of the moon for julian day jd
 
-TODO Doesn't work.
-
-# TODO moon_riseset() get this function working
-# TODO moon_riseset() why does this return k
-
+TODO Is this accurate4?
 """
 function moon_riseset(jd)
     (moonrise, moonset, k, nsteps, uroot) = (false, false, 0, 24, false)
@@ -1162,10 +1223,12 @@ end
 Return the standard altitude of the Moon.
 
 Parameters:
-    r : Distance between the centers of the Earth and Moon, in km.
+
+- r distance between the centers of the Earth and Moon, in km.
 
 Returns:
-    Standard altitude in radians.
+
+- standard altitude in radians.
 """
 function moon_rst_altitude(r)
     global earth_equ_radius, standard_rst_altitude

@@ -50,17 +50,21 @@ _tb = Array[
 """
     heliocentric_pluto(jd)
 
-Compute heliocentric coordinates of Pluto.
+Compute heliocentric coordinates of Pluto. Meeus - chapter 37.
 
-Meeus - chapter 37
+This will return meaningless results if called for a date before 1885 or after 2099...
 
-will return meaningless results if called for a date before 1885 or after 2099
+Parameters: 
 
-Input: jd in dynamic time
+- jd in dynamical time
 
-Returns : heliocentric longitude and latitude (relative  to J2000.0 equinox)
-          heliocentric radius in AU
+Returns: 
 
+- heliocentric longitude (relative to J2000.0 equinox)
+
+- heliocentric latitude (relative to J2000.0 equinox)
+          
+- heliocentric radius in AU
 """
 function heliocentric_pluto(jd)
     T = jd_to_jcent(jd)
@@ -68,7 +72,7 @@ function heliocentric_pluto(jd)
     S = deg2rad(50.08 + 1222.1138 * T) # Mean longitude of Saturn
     P = deg2rad(238.96 + 144.9600 * T) # Mean longitude of Pluto
 
-    (l, b, r) = 0, 0 , 0
+    (l, b, r) = 0, 0, 0
 
     for (i, j, k, Al, Bl, Ab, Bb, Ar, Br) in _tb
         alpha = i * J + j * S + k * P
@@ -87,9 +91,17 @@ end
 """
     geocentric_pluto(jd)
 
-Compute geocentric coordinates of Pluto.
+Find heliocentric ecliptic (J2000) position from `heliocentric_pluto()`
+Precess it to the mean ecliptic of date (Meeus, Astronomical Algorithms, 21.5-21.7).
+Subtract the Earth's VSOP87D position, iterate for light-time, add nutation.
 
-Return x, y, z
+Returns:
+
+- x
+
+- y
+
+- z
 """
 function geocentric_pluto(jd)
     (l, b, r) = heliocentric_pluto(jd)
@@ -104,9 +116,6 @@ function geocentric_pluto(jd)
     return (x, y, z)
 end
 
-# Find heliocentric ecliptic (J2000) position from `heliocentric_pluto`
-# Precess it to the mean ecliptic of date (Meeus, Astronomical Algorithms, 21.5-21.7).
-# Subtract the Earth's VSOP87D position, iterate for light-time, add nutation.
 
 """
     precess_ecliptic_j2000(jd, l, b)
@@ -127,7 +136,7 @@ end
 """
     apparent_pluto(jd, dpsi, eps; delta = days_per_second)
 
-Find apparent position of Pluto.
+Find the apparent position of Pluto.
 """
 function apparent_pluto(jd, dpsi, eps; delta = days_per_second)
     tau = 0.0

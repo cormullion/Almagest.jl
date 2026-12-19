@@ -1,7 +1,5 @@
 # A collection of date and time functions.
 #
-# Some of these have/should be changed to use the built-in Dates module.
-#
 # The functions which use Julian Day Numbers are valid only for positive values,
 # i.e., for dates after -4712 (4713BC).
 #
@@ -160,7 +158,6 @@ Return a tuple (year, month, day):
 - month
 
 - day (may be fractional)
-
 """
 function jd_to_cal(jd, gregorian = true)
     (F, Z) = modf(jd + 0.5)

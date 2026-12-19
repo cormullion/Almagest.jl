@@ -60,11 +60,21 @@ The year must be in the range -1000...3000. Within that range the the error from
 the precise instant is at most 2.16 minutes.
 
 Parameters:
-    yr     : year -1000 ... 3000
-    season : one of ("spring", "summer", "autumn", "winter")
+
+- yr     year,  -1000 ... 3000
+
+- season one of ("spring", "summer", "autumn", "winter")
 
 Returns:
-    Julian Day of the event in dynamical time
+
+- Julian Day of the event in dynamical time
+
+Example
+
+```julia
+julia> equinox_approx(2027, "spring") |> jd_to_cal
+(2027, 3, 20.851431868970394)
+```
 """
 function equinox_approx(yr, season)
     if yr < -1000 || yr > 3000
@@ -105,16 +115,19 @@ equinox_k_sun_motion = 365.25 / (pi * 2)
 Return the precise moment of an equinox or solstice event on Earth.
 
 Parameters:
-    jd     : Julian Day of an approximate time of the event in dynamical time
-    season : one of ("spring", "summer", "autumn", "winter")
-    delta  : the required precision in days. Times accurate to a second are
-        reasonable when using the VSOP model.
+
+- jd     Julian Day of an approximate time of the event in dynamical time
+
+- season one of ("spring", "summer", "autumn", "winter")
+
+- delta  the required precision in days. Times accurate to a second are reasonable when using the VSOP model.
 
 Returns:
-    Julian Day of the event in dynamical time
+
+- Julian Day of the event in dynamical time
 """
-function equinox(jd::Float64, season, delta)
-    # TODO this fails
+function equinox(jd, season, delta)
+    # TODO this fails ..... 
     # if we knew that the starting approximate time was close enough
     # to the actual time, we could pull nut_in_lon() and the aberration
     # out of the loop and save some calculating.
@@ -132,5 +145,5 @@ function equinox(jd::Float64, season, delta)
            return jd
         end
     end
-    error("bailout")
+    error("we bailed out ...")
 end

@@ -9,13 +9,13 @@
 
 ## About this package
 
-This module provies astronomical algorithms for finding out sun positions, moon phases, planet positions, etc. It implements some of the formulae published by the famous Jean Meeus, Belgian meteorologist and astronomer,  a well-known expert in celestial mechanics, spherical astronomy, and mathematical astronomy since the 1970s.
+This module provies astronomical algorithms for finding out sun positions, moon phases, planet positions, etc. It implements some of the formulae published by the famous Jean Meeus, Belgian meteorologist and astronomer, an expert in celestial mechanics, spherical astronomy, and mathematical astronomy since the 1970s.
 
 The Julia code in this package was written in 2014, just after I started learning Julia, for versions 0.2 and 0.3. It continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy! 
 
-For a comprehensive library of stronomical routines, visit [JuliaAstro/AstroLib](https://github.com/JuliaAstro/AstroLib.jl).
+For a comprehensive library of astronomical routines, visit [JuliaAstro/AstroLib](https://github.com/JuliaAstro/AstroLib.jl).
 
-## Usage
+## Example
 
 Where is the moon at the moment?
 
@@ -43,9 +43,9 @@ ra_geo, dec_geo = ecl_to_equ(
 # correct for the Moon's parallax to get its position as seen from London.
 distance_au = distance_km / km_per_au
 ra_topo, dec_topo = geocentric_to_topocentric(
-    latitude,
+    get_latitude(),
     elevation,
-    longitude,
+    get_longitude(),
     ra_geo,
     dec_geo,
     distance_au,
@@ -54,8 +54,7 @@ ra_topo, dec_topo = geocentric_to_topocentric(
 
 # topocentric equatorial coordinates to horizontal coordinates.
 hour_angle = mod2pi(
-    apparent_sidereal_time_greenwich(jd) + 
-    longitude - ra_topo
+    apparent_sidereal_time_greenwich(jd) + get_longitude() - ra_topo
 )
 azimuth, altitude = Almagest.equ_to_horiz(hour_angle, dec_topo)
 
@@ -63,21 +62,21 @@ println("Time (UTC): \t $(Dates.now(Dates.UTC))")
 println("RA:         \t $(rad2deg(ra_topo) / 15) hours")
 println("Declination:\t $(rad2deg(dec_topo))°")
 println("Azimuth:    \t $(rad2deg(azimuth))° (cw from north)") 
-println("Altitude:   \t $(rad2deg(altitude)))°")
+println("Altitude:   \t $(rad2deg(altitude))°")
 println("Distance:   \t $(distance_km) km")
 println("The Moon is $(altitude > 0 ? "above" : "below") the horizon.")
 ```
 
-The output is:
+Typical output is:
 
 ```plain
-Time (UTC):      2026-12-09T18:28:59.345
-RA:              17.63492489207182 hours
-Declination:     -28.209554093467258°
-Azimuth:         252.31896041875865° (cw from north)
-Altitude:        -22.37045167621498)°
-Distance:        405605.9782881691 km
-The Moon is below the horizon.
+Time (UTC):      2026-12-19T13:22:24.275
+RA:              1.526857001286182 hours
+Declination:     13.520653389134813°
+Azimuth:         78.22202752792413° (cw from north)
+Altitude:        7.928616565729535°
+Distance:        375745.0039220683 km
+The Moon is above the horizon.
 ```
 
 ## Reference

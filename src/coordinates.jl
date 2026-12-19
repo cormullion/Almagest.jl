@@ -11,15 +11,18 @@ Convert ecliptic to equatorial coordinates.
 
 [Meeus-1998: equations 13.3, 13.4]
 
-Parameters
+Parameters:
 
--    long : ecliptic longitude in radians
--    lat : ecliptic latitude in radians
--    obliquity : obliquity of the ecliptic in radians
+- long : ecliptic longitude in radians
 
-Returns
+- lat : ecliptic latitude in radians
+
+- obliquity : obliquity of the ecliptic in radians
+
+Returns:
 
 - Right ascension in radians (2π is 24 hours)
+
 - Declination in radians
 """
 function ecl_to_equ(long, lat, obliquity)
@@ -46,12 +49,16 @@ The function returns azimuth from north, clockwise through
 east (0° = N, 90° = E, 180° = S, 270° = W).
 
 Parameters:
-    H : hour angle in radians
-    decl : declination in radians
+
+- H hour angle in radians
+
+- decl declination in radians
 
 Returns:
-    azimuth in radians
-    altitude in radians
+
+- azimuth in radians
+
+- altitude in radians
 """
 function equ_to_horiz(H, decl)
     latitude = get_latitude()
@@ -87,13 +94,18 @@ Convert equatorial to ecliptic coordinates.
 [Meeus-1998: equations 13.1, 13.2]
 
 Parameters:
-    ra : right accension radians
-    declin : declination in radians
-    obliquity : obliquity of the ecliptic in radians
+
+- ra right accension radians
+
+- declin declination in radians
+
+- obliquity obliquity of the ecliptic in radians
 
 Returns:
-    ecliptic longitude in radians
-    ecliptic latitude in radians
+
+- ecliptic longitude in radians
+
+- ecliptic latitude in radians
 """
 function equ_to_ecl(ra, declin, obliquity)
     cose = cos(obliquity)
@@ -105,7 +117,6 @@ function equ_to_ecl(ra, declin, obliquity)
     return (long, lat)
 end
 
-
 """
     geocentric_to_topocentric(phi, H, L, ra, decl, d, jd)
 
@@ -115,17 +126,25 @@ Convert geocentric to topocentric coordinates.
 
 Parameters:
 
-    phi is the observer's geographic latitude (rad), 
-    L is the longitude (radians, east positive)
-    ra is in radians
-    H : observer's altitude (above sea level) in meters
-    decl : body declination in radians
-    d : body distance (in AU)
-    jd : Julian date
+- phi is the observer's geographic latitude (rad)
+
+- L is the longitude (radians, east positive)
+
+- ra is in radians
+
+- H observer's altitude (above sea level) in meters
+
+- decl body declination in radians
+
+- d body distance (in AU)
+
+- jd Julian date
 
 Returns:
-    topocentric right ascension in radians
-    topocentric declination in radians
+
+- topocentric right ascension in radians
+
+- topocentric declination in radians
 """
 function geocentric_to_topocentric(phi, H, L, ra, decl, d, jd)
     sinparallax = sin(deg2rad(8.794 / 3600)) / d

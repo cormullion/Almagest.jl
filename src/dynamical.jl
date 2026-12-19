@@ -234,7 +234,7 @@ deltat_table = Array[
     [cal_to_jd(1996, 1, 1), 61.6],
     [cal_to_jd(1998, 1, 1), 63.0],
 
-    #  the following are not from Meeus, but are taken from
+    # the following are not from Meeus, but are taken from
     # http://hpiers.obspm.fr/eop-pc/earthor/ut1lod/ut1-tai.html
     [cal_to_jd(2000, 1, 1), 32.184 + 31.6445],
     [cal_to_jd(2002, 1, 1), 32.184 + 32.1158],
@@ -287,9 +287,12 @@ For a historical range from 1620 to a recent year, we interpolate from a
 table of observed values. Outside that range we use formulae.
 
 Parameters:
-    jd : Julian Day number
+
+- jd Julian Day number
+
 Returns:
-    deltaT in seconds
+
+- deltaT in seconds
 """
 function deltaT_seconds(jd)
     yr, mo, day = jd_to_cal(jd)
@@ -321,9 +324,12 @@ end
 Convert Julian Day from dynamical to terrestrial universal time.
 
 Parameters:
-    jd : Julian Day number (dynamical time)
-Returns:
-    Julian Day number (universal time)
+
+- jd Julian Day number (dynamical time)
+
+Returns
+
+- Julian Day number (UT)
 """
 function dt_to_ut(jd)
     global seconds_per_day
@@ -336,11 +342,14 @@ end
 Converts from terrestrial dynamic time to barycentric dynamic time
 
 Parameters:
-    tt : terrestrial dynamic time
-    jd : Julian Day number (terrestrial dynamic time)
+
+- tt terrestrial dynamic time
+
+- jd Julian Day number (terrestrial dynamic time)
 
 Returns:
-    barycentric dynamic time
+
+- barycentric dynamic time
 """
 function tdt_to_bdt(tt, jd)
     g = deg2rad(357.53 + 0.98560028 * (jd - 2451545.0))

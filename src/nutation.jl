@@ -107,10 +107,12 @@ Return the nutation in longitude.
 High precision. [Meeus-1998: pg 144]
 
 Parameters:
-    jd : Julian Day in dynamical time
+
+- jd Julian Day in dynamical time
 
 Returns:
-    nutation in longitude, in radians
+
+- nutation in longitude, in radians
 """
 function nut_in_lon(jd)
     # TODO nut_in_lon() factor the /1e5 and /1e6 adjustments into the table.
@@ -133,17 +135,18 @@ Return the nutation in obliquity.
 High precision. [Meeus-1998: pg 144]
 
 Parameters:
-    jd : Julian Day in dynamical time
+
+- jd : Julian Day in dynamical time
 
 Returns:
-    nutation in obliquity, in radians
+
+- nutation in obliquity, in radians
 """
 function nut_in_obl(jd)
-    #
     # Future optimization: factor the /1e5 and /1e6 adjustments into the table.
-    #
+
     # Could turn the loop into a generator expression. Too messy?
-    #
+
     T = jd_to_jcent(jd)
     D, M, M1, F, omega = nutation_constants(T)
     deltaEps = 0.0;
@@ -173,10 +176,12 @@ Low precision, but good enough for most uses. [Meeus-1998: equation 22.2].
 Accuracy is 1" over 2000 years and 10" over 4000 years.
 
 Parameters:
-    jd : Julian Day in dynamical time
+
+- jd Julian Day in dynamical time
 
 Returns:
-    obliquity, in radians
+
+- obliquity, in radians
 """
 function obliquity(jd)
     T = jd_to_jcent(jd)
@@ -210,10 +215,12 @@ Accuracy is 0.01" between 1000 and 3000, and "a few arc-seconds
 after 10,000 years".
 
 Parameters:
-    jd : Julian Day in dynamical time
+
+- jd : Julian Day in dynamical time
 
 Returns:
-    obliquity, in radians
+
+- obliquity, in radians
 """
 function obliquity_high(jd)
     U = jd_to_jcent(jd) / 100
@@ -232,10 +239,12 @@ Return the nutation in right ascension (also called equation of the equinoxes.)
 Meeus-1998: page 88.
 
 Parameters:
-    jd : Julian Day in dynamical time
+
+- jd Julian Day in dynamical time
 
 Returns:
-    nutation, in radians
+
+- nutation, in radians
 """
 function nut_in_ra(jd)
     global days_per_second

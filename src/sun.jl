@@ -9,17 +9,21 @@ export
 """
     sun_dimension3(jd)
 
-Geocentric solar position and radius, low precision.
+Find the geocentric solar position and radius, low precision.
 
 Return geocentric ecliptic longitude, latitude and radius.
 
 Parameters:
-    jd : Julian Day in dynamical time
+
+- jd Julian Day in dynamical time
 
 Returns:
-    longitude in radians
-    latitude in radians
-    radius in au
+
+- longitude in radians
+
+- latitude in radians
+
+- radius in AU
 """
 function sun_dimension3(jd)
     (L, B, R) = vsop87d_dimension(jd, "Earth")
@@ -41,17 +45,21 @@ _ck5 = deg2rad( 0.000289)
 """
     longitude_radius_low(jd)
 
-Return geometric longitude and radius vector.
-Low precision. The longitude is accurate to 0.01 degree.
-The latitude should be presumed to be 0.0. [Meeus-1998: equations 25.2 through
-25.5, pages 165-166
+Return geometric longitude and radius vector. Low precision. 
+
+The longitude is accurate to 0.01 degree. The latitude
+should be presumed to be 0.0. [Meeus-1998: equations 25.2
+through 25.5, pages 165-166
 
 Parameters:
-  jd : Julian Day in dynamical time
+
+- jd : Julian Day in dynamical time
 
 Returns:
-  longitude in radians
-  radius in au
+
+- longitude in radians
+
+- radius in AU
 """
 function longitude_radius_low(jd)
     T = jd_to_jcent(jd) # julian centuries from J2000.0
@@ -82,11 +90,14 @@ Correct the geometric longitude for nutation and aberration.
 Low precision. [Meeus-1998: pg 164]
 
 Parameters:
-    jd : Julian Day in dynamical time
-    L : longitude in radians
+
+- jd Julian Day in dynamical time
+
+- L longitude in radians
 
 Returns:
-    corrected longitude in radians
+
+- corrected longitude in radians
 """
 function apparent_longitude_low(jd, L)
     T = jd_to_jcent(jd)
@@ -106,10 +117,12 @@ Correct for aberration; low precision, but good enough for most uses.
 [Meeus-1998: pg 164]
 
 Parameters:
-    R : radius in au
+
+- R : radius in AU
 
 Returns:
-    correction in radians
+
+- correction in radians
 """
 function aberration_low(R)
     return -_lk4 / R
@@ -136,10 +149,12 @@ end
 Returns the equation of time at JD
 
 parameters:
-    jd: julian day in dynamic time
+
+- jd: julian day in dynamic time
 
 Returns:
-    Equation of time in minutes, can be positive or negative
+
+- equation of time in minutes, can be positive or negative
 """
 function equation_time(jd)
     tau = jd_to_jcent(jd)/10
@@ -151,8 +166,8 @@ function equation_time(jd)
     epsilon    = true_obliquity(jd)
     asc,decl   = ecl_to_equ(L, B, epsilon)
     eqt = L0 - deg2rad(0.0057183) - asc + deltaPsi * cos(epsilon)
-    if eqt > pi/2
-        eqt = -(2pi - eqt)
+    if eqt > π/2
+        eqt = -(2π - eqt)
     end
-    return eqt/2pi * 1440
+    return eqt/2π * 1440
 end

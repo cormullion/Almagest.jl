@@ -162,11 +162,14 @@ This allows us to directly compare angles which cross through 0:
     359 degress... 0 degrees... 1 degree... etc
 
 Parameters:
-    a : first angle, in radians
-    b : second angle, in radians
+
+- a first angle, in radians
+
+- b second angle, in radians
 
 Returns:
-    b - a, in radians
+
+- b - a, in radians
 """
 function diff_angle(a, b)
     d = mod2pi(b - a)
@@ -181,9 +184,12 @@ Convert an angle in degree components to decimal degrees.
 If any of the components are negative the result will also be negative.
 
 Parameters:
-    deg : degrees
-    min : minutes
-    sec : seconds
+
+- deg degrees
+
+- min minutes
+
+- sec seconds
 
 Returns:
     decimal degrees
@@ -204,12 +210,16 @@ Convert an hour angle in hour, minute, seconds to decimal degrees.
 ?if any of the components are negative the result will also be negative.?
 
 Parameters:
-    hour : hours
-    min : minutes
-    sec : seconds
+
+- hour hours
+
+- min minutes
+
+- sec seconds
 
 Returns:
-    decimal degrees
+
+- decimal degrees
 
 """
 function hangle_to_dec_deg(hour, minute, second)
@@ -233,12 +243,16 @@ end
 Convert fractional day (0.0..1.0) to integral hours, minutes, seconds.
 
 Parameters:
-    day : a fractional day in the range 0.0..1.0
+
+- day  a fractional day in the range 0.0..1.0
 
 Returns:
-    hour : 0..23
-    minute : 0..59
-    second : 0..59
+
+- hour  0..23
+
+- minute  0..59
+
+- second  0..59
 """
 function fday_to_hms(day)
     global seconds_per_day
@@ -257,12 +271,14 @@ end
 Convert hours-minutes-seconds into a fractional day 0.0..1.0.
 
 Parameters:
-    hr : hours, 0..23
-    mn : minutes, 0..59
-    sec : seconds, 0..59
+
+- hr hours, 0..23
+- mn minutes, 0..59
+- sec seconds, 0..59
 
 Returns:
-    fractional day, 0.0..1.0
+
+- fractional day, 0.0..1.0
 """
 function hms_to_fday(hr, mn, seconds)
     global minutes_per_day, seconds_per_day
@@ -275,7 +291,7 @@ end
 Convert a time of day in radians to fractional day 0 through 1.
 """
 function radianstime_to_fday(tr)
-    return (tr / (2 * pi))
+    return (tr / 2π)
 end
 
 """
@@ -286,11 +302,14 @@ Interpolate from three equally spaced tabular values.
 [Meeus-1998 equation 3.3]
 
 Parameters:
-    n : the interpolating factor, must be between -1 and 1
-    y : a sequence of three values
+
+- n the interpolating factor, must be between -1 and 1
+
+- y a sequence of three values
 
 Results:
-    the interpolated value of y
+
+- the interpolated value of y
 """
 function interpolate3(n, y)
     if (n < -1) || (n > 1)
@@ -314,11 +333,14 @@ angular values which may cross the origin of the circle,
 for example: 359 degrees...0 degrees...1 degree.
 
 Parameters:
-    n : the interpolating factor, must be between -1 and 1
-    y : a sequence of three values
+
+- n the interpolating factor, must be between -1 and 1
+
+- y a sequence of three values
 
 Results:
-    the interpolated value of y
+
+-  the interpolated value of y
 """
 function interpolate_angle3(n, y)
     if (n < -1) || (n > 1)
@@ -333,11 +355,11 @@ end
 """
     polynomial(coefficients, x)
 
-Evaluate a simple polynomial.
+Evaluate a simple polynomial,
 
-Where: terms[1] is constant, terms[2] is for x, terms[3] is for x^2, etc.
+terms[1] is constant, terms[2] is for x, terms[3] is for x^2, and so on.
 
-Example:
+Example
 
 ```
 y = polynomial((1.1, 2.2, 3.3, 4.4), t)
@@ -350,11 +372,14 @@ returns the value of:
 ```
 
 Parameters:
-    terms : sequence of coefficients
-    x : variable value
+
+- terms sequence of coefficients
+
+- x variable value
 
 Results:
-    value of the polynomial
+
+- value of the polynomial
 """
 function polynomial(coefficients, x)
     result = 0
@@ -374,7 +399,6 @@ Example
 ```
 y = @polynomial_horner(x, p1, p2, p3)
 ```
-
 evaluates
 
 ```
@@ -384,12 +408,16 @@ p[1] + x *  (p[2] + x * (....)),
 Notice the arguments are differently ordered from `polynomial()` above!
 
 Parameters:
-    x : variable value
-    term1 : coefficient 1
-    ...
+
+- x variable value
+
+- term1 coefficient 1
+
+- ...
 
 Results:
-    value of the polynomial
+
+- value of the polynomial
 """
 macro polynomial_horner(x, p...)
     ex = esc(p[end])

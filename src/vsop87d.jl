@@ -37,12 +37,21 @@ Return one of heliocentric ecliptic longitude, latitude and radius.
 [Meeus-1998: pg 218]
 
 Parameters:
+
 - jd: Julian Day in dynamical time
+
 - planet_data_dim: a slice of the data for L, B, or R
 
 Returns:
-- longitude in radians, or
-- latitude in radians, or
+
+- longitude in radians
+
+or
+
+- latitude in radians
+
+or
+
 - radius in au
 """
 function planet_dimension(jd, planet_data_dim)
@@ -64,18 +73,24 @@ function planet_dimension(jd, planet_data_dim)
 end
 
 """
-    Return heliocentric ecliptic longitude, latitude and radius.
+    vsop87d_dimension(jd, planet)
 
-        Parameters:
-            jd : Julian Day in dynamical time
-            planet : must be one of ("Mercury", "Venus", "Earth", "Mars",
-                "Jupiter", "Saturn", "Uranus", "Neptune")
+Return heliocentric ecliptic longitude, latitude and radius of the `planet`.
 
-        Returns:
-            longitude in radians
-            latitude in radians
-            radius in au
+Parameters:
 
+- jd  Julian Day in dynamical time
+
+- planet  must be one of ("Mercury", "Venus", "Earth", "Mars",
+ "Jupiter", "Saturn", "Uranus", "Neptune")
+
+Returns:
+
+- longitude in radians
+
+- latitude in radians
+
+- radius in AU
 """
 function vsop87d_dimension(jd, planet)
     pdata = load_planet_data(planet)
@@ -105,13 +120,16 @@ VSOP model.
 
 Parameters:
 
-- jd : Julian Day in dynamical time
-- L : longitude in radians
-- B : latitude in radians
+- jd Julian Day in dynamical time
+
+- L longitude in radians
+
+- B latitude in radians
 
 Returns:
 
 - corrected longitude in radians
+
 - corrected latitude in radians
 """
 function vsop_to_fk5(jd, L, B)
@@ -127,22 +145,27 @@ end
 """
     geocentric_planet(jd, planet, deltaPsi, epsilon, delta)
 
-Calculate the equatorial coordinates of a planet
+Calculate the equatorial coordinates of the `planet`.
 
-The results will be geocentric, corrected for light-time and
-aberration.
+The results will be geocentric, corrected for light-time and aberration.
 
 Parameters:
 
--  jd : Julian Day in dynamical time
--    planet : must be one of ("Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune")
--    deltaPsi : nutation in longitude, in radians
--    epsilon : True obliquity (corrected for nutation), in radians
--    delta : desired accuracy, in days
+- jd Julian Day in dynamical time
+
+- planet must be one of ("Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune")
+
+- deltaPsi nutation in longitude, in radians
+
+- epsilon True obliquity (corrected for nutation), in radians
+
+- delta desired accuracy, in days
 
 Returns:
--    right accension, in radians
--    declination, in radians
+
+- right accension, in radians
+
+- declination, in radians
 """
 function geocentric_planet(jd, planet, deltaPsi, epsilon, delta)
     tau = 0.0 # light-time in days

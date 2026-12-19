@@ -5,14 +5,17 @@ export
 """
     geodesic_distance(L1, B1, L2, B2)
 
-Computes the geodesic distance between two points on the Earth with a ~50 meters precision
+Computes the geodesic distance between two points on the Earth with a ~50 meters precision.
 
 Parameters:
-L1, B1 : longitude and latitude of the first point (in radians)
-L2, B2 : longitude and latitude of the second point (in radians)
+
+- L1, B1 longitude and latitude of the first point (in radians)
+
+- L2, B2 longitude and latitude of the second point (in radians)
 
 Returns:
-    distance in km
+
+- distance in km
 """
 function geodesic_distance(L1, B1, L2, B2)
     if isapprox(L1, L2) && isapprox(B1, B2)
@@ -49,13 +52,18 @@ Convert geographical latitude to geocentric latitude
 [Meeus-1998: chapter 11]
 
 Parameters:
-    phi : geographical latitude in radians
-    H   : altitude of the observer above sea level
+
+- phi  geographical latitude in radians
+
+- H    altitude of the observer above sea level
 
 Returns:
-    phi1: geocentric latitude in radians
-    rho*sin(phi1)
-    rho*cos(phi1)
+
+- phi1 geocentric latitude in radians
+
+- rho * sin(phi1)
+
+- rho * cos(phi1)
 """
 function geographical_to_geocentric_lat(phi, H)
     global earth_flattening
