@@ -9,9 +9,9 @@
 
 ## About this package
 
-This module provies astronomical algorithms for finding out sun positions, moon phases, planet positions, etc. It implements some of the formulae published by the famous Jean Meeus, Belgian meteorologist and astronomer, an expert in celestial mechanics, spherical astronomy, and mathematical astronomy since the 1970s.
+This module provies astronomical algorithms for finding out sun positions, moon phases, planet positions, etc. It implements some of the formulae published by the famous Jean Meeus, Belgian meteorologist and astronomer, an expert in celestial mechanics, spherical astronomy, and mathematical astronomy.
 
-The Julia code in this package was written in 2014, just after I started learning Julia, for versions 0.2 and 0.3. It continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy! 
+**The Julia code in this package was written in 2014, just after I started learning Julia, for versions 0.2 and 0.3. It continues to work (with a few changes) in the latest version of Julia. I make no claims for its performance or accuracy!**
 
 For a comprehensive library of astronomical routines, visit [JuliaAstro/AstroLib](https://github.com/JuliaAstro/AstroLib.jl).
 
@@ -23,8 +23,9 @@ Where is the moon at the moment?
 using Almagest
 using Dates
 
-# London (Greenwich)
 elevation = 11.0  # metres above sea level
+
+# London (Greenwich)
 set_latitude(deg2rad(51.5074))
 set_longitude(deg2rad(-0.1278))
 
@@ -56,7 +57,7 @@ ra_topo, dec_topo = geocentric_to_topocentric(
 hour_angle = mod2pi(
     apparent_sidereal_time_greenwich(jd) + get_longitude() - ra_topo
 )
-azimuth, altitude = Almagest.equ_to_horiz(hour_angle, dec_topo)
+azimuth, altitude = equ_to_horiz(hour_angle, dec_topo)
 
 println("Time (UTC): \t $(Dates.now(Dates.UTC))")
 println("RA:         \t $(rad2deg(ra_topo) / 15) hours")

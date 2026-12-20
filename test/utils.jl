@@ -1,7 +1,6 @@
 using Test, Almagest
 
-# Signed, wrapped angular distance between a and b (radians), for comparisons
-# that must not care whether an angle is written as 0 or 2π.
+# angular distance between a and b (radians)
 angdist(a, b) = abs(rem2pi(a - b, RoundNearest))
 
 @testset "utils" begin
@@ -19,9 +18,9 @@ angdist(a, b) = abs(rem2pi(a - b, RoundNearest))
         for a in range(0, 2pi, length=13), b in range(0, 2pi, length=17)
             d = diff_angle(a, b)
             @test -pi - 1e-12 <= d <= pi + 1e-12
-            @test angdist(a + d, b) < 1e-12              # lands on b
+            @test angdist(a + d, b) < 1e-12
             if abs(d) < pi - 1e-9
-                @test diff_angle(b, a) ≈ -d atol=1e-12   # antisymmetric
+                @test diff_angle(b, a) ≈ -d atol=1e-12
             end
         end
     end
@@ -33,7 +32,7 @@ angdist(a, b) = abs(rem2pi(a - b, RoundNearest))
         @test dms_to_d(0, 0, -36)  == -0.01
 
         @test d_to_dms(45.5) == (45, 30, 0.0)
-        # sign lives on the first non-zero component
+        # sign on the first non-zero component
         @test d_to_dms(-10.75) == (-10, 45, 0.0)
         @test d_to_dms(-0.5)[1] == 0
         @test d_to_dms(-0.5)[2] == -30
@@ -47,8 +46,7 @@ angdist(a, b) = abs(rem2pi(a - b, RoundNearest))
         @test hms_to_fday(12, 0, 0) == 0.5
         @test hms_to_fday(6, 0, 0)  == 0.25
         @test hms_to_fday(0, 0, 86.4) ≈ 0.001
-
-        # Non-zero fractional seconds avoid the 59.999999.. / 0.0 truncation edge
+        # Non-zero fractional seconds avoid the 59.999999.. / 0.0 truncation 
         for (h, m, s) in ((0, 0, 0.5), (6, 30, 15.5), (13, 10, 46.25), (23, 59, 59.5))
             r = fday_to_hms(hms_to_fday(h, m, s))
             @test r[1] == h
@@ -58,7 +56,7 @@ angdist(a, b) = abs(rem2pi(a - b, RoundNearest))
 
         @test radianstime_to_fday(pi) ≈ 0.5
         @test hangle_to_dec_deg(6, 0, 0) ≈ 90.0
-        @test hangle_to_dec_deg(24, 0, 0) ≈ 0.0 atol=1e-12     # wraps
+        @test hangle_to_dec_deg(24, 0, 0) ≈ 0.0 atol=1e-12
     end
 
     @testset "polynomial evaluation" begin

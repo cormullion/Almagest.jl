@@ -1,6 +1,10 @@
 # Planet positions
 
-## Where's Mars?
+The algorithms in this package come from Jean Meeus,
+*Astronomical Algorithms* (2nd edition 1998). You should refer
+to this for all details about what is going on in the code.
+
+## Where's Mars now?
 
 ```@example
 using Almagest, Dates
@@ -10,7 +14,7 @@ jd_ut = Dates.datetime2julian(ut)
 # dynamical time
 jd_tt = jd_ut + deltaT_seconds(jd_ut) / 86400   
 
-# Greenwich
+# London, Greenwich
 set_latitude(deg2rad(51.477))
 set_longitude(deg2rad(0.0147))
 
@@ -26,7 +30,7 @@ println("Mars: altitude $(round(alt_degrees; digits=2))°, azimuth $(round(az_de
 println(alt_degrees > 0 ? "Above the horizon" : "Below the horizon")
 ```
 
-## Looking for Jupiter
+## Looking for Jupiter and the Moon
 
 This code finds the position of Jupiter in the sky, on a specific date and time, at a specific location on earth.
 
@@ -38,10 +42,10 @@ using Almagest, Dates
 planet = "Jupiter"
 
 # Torgau, Germany
-# Let's use degrees/minutes/seconds for a change
+# using degrees/minutes/seconds
 location = (dms_to_d(51, 33, 32.88), dms_to_d(-13, 0, 30.25))
 
-# a few formatting utilities
+# a few string formatting utilities
 format_hms(ra) = (
     h_m_s = fday_to_hms(ra / 2π);
     string(Int(h_m_s[1]), "h ", Int(h_m_s[2]), "m ",  h_m_s[3], "s ")
@@ -134,7 +138,7 @@ println("Azi ", rad2deg(az), "°")
 println("Alt: ", rad2deg(alt), "°")
 ```
 
-# Where is Mars?
+## Where is Mars?
 
 This code finds the location of Mars.
 
@@ -233,3 +237,110 @@ scatterplot(getindex.(positions, 2), getindex.(positions, 3))
 ```
 
 The plot shows the loop in the orbit, which would be noticeable to skilled astronomical observers over the course of a few months.
+
+## The petals of Venus
+
+From the Wikipedia:
+
+>Earth and Venus have a near orbital resonance of 13:8 (Earth orbits eight times for every 13 orbits of Venus). Therefore, they approach each other and reach inferior conjunction in synodic periods of 584 days, on average. The path that Venus makes in relation to Earth viewed geocentrically draws a pentagram over five synodic periods, shifting every period by 144°. This pentagram of Venus is sometimes referred to as the petals of Venus due to the path's visual similarity to a flower.
+
+Here's a quick visualization using Almagest.jl and Luxor.jl.
+
+```julia
+using Almagest, Dates
+using Luxor
+
+function geocentric_venus(jd_ut)
+    jd = jd_ut + deltaT_seconds(jd_ut) / 86400
+    # VSOP87 wants dynamical time
+    v = heliocentric_xyz(jd, "Venus")
+    e = heliocentric_xyz(jd, "Earth")
+    return v .- e
+end
+
+jd0 = cal_to_jd(DateTime(2027, 1, 1))
+
+
+Drawing(600, 600, "/tmp/petals.svg")
+origin()
+    background("black")
+    sethue("white")
+    circle(O, 6, :fill)
+    fontsize(15)
+
+    for day in 0:(365 * 8) # about 8 years
+        jd = jd0 + day
+        x, y, z = geocentric_venus(jd)
+        dt = jd_to_date(jd)
+        if dt[3] == 1
+            if dt[2] == 1
+                @layer begin
+                    circle(150 * Point(x, y), 6, :stroke)
+                    sethue("magenta")
+                    text(string(dt[1]), 130Point(x, y))
+                end
+            end
+        end
+        circle(150 * Point(x, y), 1, :fill)
+    end
+finish()
+preview()
+```
+
+![the petals of Venus](assets/figures/petals.svg)
+
+## That Mars retrograde
+
+This code draws a simple animated diagram of the orbits of the Earth and Mars, and illustrates the cause of the retrograde motion.
+
+```@julia
+using Almagest, Dates, Luxor
+
+function frame(scene, framenumber)
+    jd = jd0 + framenumber
+    xe, ye, ze = heliocentric_xyz(jd, "Earth")
+    xm, ym, zm = heliocentric_xyz(jd, "Mars")
+    yr, mn, _ = jd_to_cal(jd)[1:3]
+    @layer begin
+        sethue("yellow")
+        circle(O, 20, :fill)
+    end
+    @layer begin
+        sethue("grey50")
+        circle(O, 120 * hypot(xe, ye), :stroke)
+        circle(O, 120 * hypot(xm, ym), :stroke)
+        fontsize(20)
+        text(string(yr, "-", mn), O + (0, -30), halign=:center)
+    end
+    @layer begin
+        sethue("blue")
+        earthpoint = 120 * Point(xe, ye)
+        circle(earthpoint, 10, :fill)
+    end
+    @layer begin
+        sethue("red")
+        marspoint = 120 * Point(xm, ym) 
+        circle(marspoint, 10, :fill)
+    end
+    @layer begin
+        sethue("green ")
+        rule(earthpoint, marspoint)
+    end
+end
+
+earthmars = Movie(600, 600, "earthmars")
+jd0 = cal_to_jd(DateTime(2026, 10, 1))
+animate(
+    earthmars, [
+        Scene(earthmars, frame, 0:365),
+    ],
+    framerate=20,
+    createmovie = true,
+    pathname = "/tmp/earth-mars-animationtest.mp4"
+)
+```
+
+![earth mars orbits](assets/figures/earth-mars-animationtest.mp4)
+
+The brief period of anticlockwise rotation of the green line is when the apparent position of Mars in the sky goes retrograde. This animation also shows the next Mars transfer window, in February 2027, when the two planets are closest together. If you're planning to go to Mars, start packing.
+

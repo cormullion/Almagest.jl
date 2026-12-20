@@ -23,26 +23,43 @@ Julian Day (JD)
 Functions for Universal time (UT):
 
 - `mean_sidereal_time_greenwich`
+
 - `apparent_sidereal_time_greenwich`
+
 - `local_hour_angle`
+
 - `geocentric_to_topocentric`
+
 - `date_to_jd`
+
 - `jd_to_date`
+
 - `is_dst`
+
 - `ut_to_lt`
 
 Functions for Dynamical time (TT/TD)
 
 - `nut_in_lon`
+
 - `nut_in_obl`
+
 - `nut_in_ra`
+
 - `obliquity`
+
 - `obliquity_high`
+
 - `true_obliquity`
+
 - `sun_dimension3`
+
 - `vsop87d_dimension`
+
 - `vsop_to_fk5`
+
 - `geocentric_planet`
+
 - `moon_dimension3`
 
 Convert with `deltaT_seconds`:
@@ -65,7 +82,7 @@ jd_tt = jd_ut + deltaT_seconds(jd_ut) / 86400
 
 Sidereal time connects RA right ascension (fixed to the stars) to hour angle (fixed to the observer).
 
-`mean_sidereal_time_greenwich(jd)` → radians
+### `mean_sidereal_time_greenwich(jd)` → radians
 
 Mean sidereal time at Greenwich [Meeus-1998: equation 12.4].`jd` must be **UT**. The result is in `[0, 2π)`, where 2π is 24 sidereal hours.
 
@@ -75,17 +92,17 @@ mean_sidereal_time_greenwich(Dates.datetime2julian(DateTime(1987, 4, 10))) |> ra
 # => (13, 10, 46.37) # Meeus example 12.a: 13h 10m 46.3668s
 ```
 
-`apparent_sidereal_time_greenwich(jd)` → radians
+### `apparent_sidereal_time_greenwich(jd)` → radians
 
 Finds mean sidereal time plus the equation of the equinoxes (`nut_in_ra`). `jd` must be UT. Use this for apparent positions.
 
-## Time-scale conversions
+## Time conversions
 
-`deltaT_seconds(jd)` → seconds
+### `deltaT_seconds(jd)` → seconds
 
-ΔT = TT − UT in seconds [Meeus-1998: chapter 10]. `jd` is a Julian Day number. From 1620 to 2027 the value is interpolated linearly from a table of observed and predicted values (about 69s in 2026). Outside that range, polynomial formulas are used, and these can which unreliable far from the present.
+ΔT = TT − UT in seconds [Meeus-1998: chapter 10]. `jd` is a Julian Day number. From 1620 to 2027 the value is interpolated linearly from a table of observed and predicted values (about 69s in 2026). Otherwise polynomial formulae are used, and these can be unreliable if far from the present day.
 
-`dt_to_ut(jd)` → JD
+### `dt_to_ut(jd)` → JD
 
 Convert a Julian Day from dynamical time to UT (`jd − ΔT/86400`).
 
@@ -95,7 +112,9 @@ To convert from UT to TT use:
 jd_tt = jd_ut + deltaT_seconds(jd_ut) / 86400
 ```
 
-`tdt_to_bdt(tt, jd)` → JD
+The Dates.jl stdlib has a `datetime2julian()` function.
+
+### `tdt_to_bdt(tt, jd)` → JD
 
 Convert terrestrial dynamical time to barycentric dynamical time by adding the periodic relativistic term (a few milliseconds).
 
@@ -118,7 +137,14 @@ cal_to_jd(2000, 1, 1)         # => 2451544.5
 cal_to_jd(1957, 10, 4.81)     # => 2436116.31     (Meeus example 7.a)
 ```
 
-`jd_to_cal(jd, gregorian=true)` → `(year, month, day)`
+The Dates.jl stdlib has `datetime2julian()`.
+
+```julia
+datetime2julian(Dates.now())
+# => 2.4613951424104976e6
+```
+
+### `jd_to_cal(jd, gregorian=true)` → `(year, month, day)`
 
 COnverts `jd` to a calendar date. The returned `day` component is a fractional Float64.
 
@@ -126,15 +152,17 @@ COnverts `jd` to a calendar date. The returned `day` component is a fractional F
 jd_to_cal(2436116.31)         # => (1957, 10, 4.81)
 ```
 
-`date_to_jd(yr, mo, d, h, m, s, gregorian=true)` → JD
+The Dates.jl stdlib as a ` Dates.julian2datetime()` function.
 
-Convenience wrapper that adds the time of day (`hms_to_fday`) to `cal_to_jd`.
+### `date_to_jd(yr, mo, d, h, m, s, gregorian=true)` → JD
 
-`jd_to_date(jd, gregorian=true)` → `(year, month, day, hour, minute, second)`
+Adds the time of day (`hms_to_fday`) to `cal_to_jd()`.
+
+### `jd_to_date(jd, gregorian=true)` → `(year, month, day, hour, minute, second)`
 
 The inverse of `date_to_jd`. `day`, `hour` and `minute` are integers. `second` is floating point.
 
-Neither function applies daylight saving time or any time zone. Whatever you put in, you get out.
+Neither function applies daylight saving time or any time zone.
 
 ### Day of year and day of week
 
@@ -157,11 +185,11 @@ jd_to_day_of_week(cal_to_jd(1954, 6, 30))   # => 3  (Wednesday)
 Time-zone offsets are the amount in hours subtracted from UT, so zones east of Greenwich are negative
 (CET is −1).
 
-`is_dst(jd::Float64)` → `Bool`
+### `is_dst(jd::Float64)` → `Bool`
 
-`true` if `jd` (UT) falls within the European daylight saving period (01:00 UT on the last Sunday of March to 01:00 UT on the last Sunday of October). The argument must be a `Float64`, not an integer.
+Returns `true` if `jd` (UT) falls within the European daylight saving period (01:00 UT on the last Sunday of March to 01:00 UT on the last Sunday of October). The argument must be a `Float64`, not an integer.
 
-`ut_to_lt(jd)` → `(jd_local, zone_name)`
+### `ut_to_lt(jd)` → `(jd_local, zone_name)`
 
 Convert UT to local time using the settings above, with the daylight saving
 offset when `is_dst(jd)` is true.
@@ -170,7 +198,7 @@ offset when `is_dst(jd)` is true.
 ut_to_lt(2460000.0)     # with default CET settings: (jd + 1/24, "CET ")
 ```
 
-`lt_to_str(jd, zone="", level="second")` → `String`
+### `lt_to_str(jd, zone="", level="second")` → `String`
 
 Format a Julian Date as text. `level` is `"second"`, `"minute"` or `"day"`. No zone conversion is done. The output looks like `"Tue, 08 Dec 2026 12:34:56"`: abbreviated weekday, day, month name and year.
 
@@ -207,7 +235,7 @@ d_to_dms(23.4392911)    # ≈ (23, 26, 21.448)
 d_to_dms(-0.5)          # => (0, -30, 0.0)
 ```
 
-`dms_to_d(deg, minute, second)` → degrees
+### `dms_to_d(deg, minute, second)` → degrees
 
 Convert three values to a decimal value. If any component is negative the result is negative.
 
@@ -216,7 +244,7 @@ dms_to_d(23, 26, 21.448)    # => 23.4392911
 dms_to_d(0, -30, 0)         # => -0.5
 ```
 
-`hangle_to_dec_deg(hour, minute, second)` → degrees
+### `hangle_to_dec_deg(hour, minute, second)` → degrees
 
 Convert hours, minutes, and seconds of time to degrees (×15). The result is
 wrapped into `[0, 360)`, so negative input wraps rather than staying
@@ -240,7 +268,7 @@ hms_to_fday(18, 0, 0)      # => 0.75
 radianstime_to_fday(pi)    # => 0.5
 ```
 
-`diff_angle(a, b)` → radians
+### `diff_angle(a, b)` → radians
 
 The signed difference `b − a`, taking the shortest way round the circle. The
 result is in `(−π, π]`. Use it to compare angles that straddle 0.
@@ -255,7 +283,11 @@ rad2deg(diff_angle(deg2rad(1), deg2rad(359)))    # ≈ -2.0
 Useful constants include: 
 
 - `seconds_per_day`
+
 - `days_per_second` 
+
 - `minutes_per_day` 
+
 - `days_per_minute` 
+
 - `km_per_au` (149 597 870)

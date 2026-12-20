@@ -2,7 +2,8 @@ export
     ecl_to_equ,
     equ_to_ecl,
     equ_to_horiz,
-    geocentric_to_topocentric
+    geocentric_to_topocentric,
+    heliocentric_xyz
 
 """
     ecl_to_equ(long, lat, obliquity)
@@ -154,4 +155,28 @@ function geocentric_to_topocentric(phi, H, L, ra, decl, d, jd)
     da = atan(-pcosp1 * sinparallax * sin(ha), tmp)
     tdecl = atan((sin(decl) - psinp1 * sinparallax) * cos(da), tmp)
     return (ra + da, tdecl)
+end
+
+"""
+    heliocentric_xyz(jd_tt, planet)
+
+Find the heliocentric ecliptic Cartesian coordinates of planet.
+
+Parameters:
+
+- jd_tt dynamical Julian Date
+
+- planet name of planet 
+
+Returns:
+
+- x value in AU
+- y value in AU
+- z value in AU
+
+The x-axis points to the vernal equinox, the z-axis points North.
+"""
+function heliocentric_xyz(jd_tt, planet)
+    L, B, R = vsop87d_dimension(jd_tt, planet)
+    return (R * cos(B) * cos(L), R * cos(B) * sin(L), R * sin(B))
 end

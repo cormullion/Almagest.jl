@@ -232,6 +232,12 @@ dpsi = nut_in_lon(jd_tt)
 Pass an explicit obliquity (usually `true_obliquity(jd)`) to `ecl_to_equ` and
 `equ_to_ecl`.
 
+## Heliocentric ecliptic coordinates
+
+### `heliocentric_xyz(jd_tt, planet)` → `(x, y, z)`
+
+Find the heliocentric ecliptic Cartesian coordinates of the named planet. Values returned are in AU.
+
 ## Ephemeris frames: from orbital models to the sky
 
 ### `vsop_to_fk5(jd, L, B)` → `(L′, B′)`

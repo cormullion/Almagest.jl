@@ -4,9 +4,9 @@ using Aqua
 
 @testset "Almagest" begin
     Aqua.test_all(Almagest)
-    include("utils_tests.jl")
-    include("calendar_tests.jl")
-    include("coordinates_tests.jl")
-    include("dynamical_tests.jl")
-    include("astronomy_tests.jl")
+    include("utils.jl")
+    include("calendar.jl")
+    include("coordinates.jl")
+    include("dynamical.jl")
+    include("astronomy.jl")
 end

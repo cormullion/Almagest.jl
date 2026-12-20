@@ -2,14 +2,14 @@ using Test, Almagest
 
 @testset "dynamical time" begin
 
-    @testset "deltaT_seconds: Meeus examples" begin
-        # 1990 January 27, 0h UT: ΔT = 57 s
+    @testset "deltaT_seconds" begin
+        # 1990 January 27, 0h UT: ΔT = 57s Meeus Chapter 10 
         @test deltaT_seconds(cal_to_jd(1990, 1, 27)) ≈ 57 atol=1
         # 1977 February 18: ΔT = 48 s
         @test deltaT_seconds(cal_to_jd(1977, 2, 18) + hms_to_fday(3, 37, 40)) ≈ 48 atol=1
     end
 
-    @testset "deltaT_seconds: never throws, always finite" begin
+    @testset "deltaT_seconds: doesn't error, always finite" begin
         for yr in 1000:5:2100
             for mo in (1, 6, 12)
                 v = deltaT_seconds(cal_to_jd(yr, mo, 15))
@@ -46,6 +46,6 @@ using Test, Almagest
         jds = 2451545.0 .+ (0:10:365)
         diffs = [tdt_to_bdt(jd, jd) - jd for jd in jds]
         @test all(abs.(diffs) .< 2.5e-8)
-        @test maximum(abs.(diffs)) > 1.0e-8          # but it isn't identically zero
+        @test maximum(abs.(diffs)) > 1.0e-8
     end
 end

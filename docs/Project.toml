@@ -7,11 +7,11 @@ DocumenterTools = "35a29f4d-8980-5a13-9543-d66fff28ecb8"
 UnicodePlots = "b8865327-cd53-5732-bb35-84acbb429228"
 TimeZones = "f269a46b-ccf7-5d73-abea-4c690281aa53"
 
-[sources]
-DocumenterLandingPage = {rev = "main", url = "https://github.com/csvance/DocumenterLandingPage.jl"}
-
 [compat]
 Colors = "0.12, 0.13"
-Documenter = "1.17"
-UnicodePlots = "3.9"
+Documenter = "1.20"
+DocumenterCodeBlocks = "1.5.1"
+DocumenterLandingPage = "0.2.2"
 TimeZones = "1.23.0"
+UnicodePlots = "3.9"
+
