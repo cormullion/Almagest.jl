@@ -1,7 +1,7 @@
 name = "Almagest"
 uuid = "324073ee-18b3-5bb5-9814-eb63cac12ff7"
 authors = ["cormullion <cormullion@mac.com>"]
-version = "0.0.2"
+version = "1.0"
 
 [deps]
 Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"

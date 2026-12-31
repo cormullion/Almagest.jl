@@ -53,13 +53,11 @@ The sun and moon are both are in the south-west and, unusually, in the same posi
 
 Find the position in the sky of the sun at noon for every day in the year 2027, as seen from Heidelberg, in Germany, which has coordinates 49°25′N, 8°43′E. This example is based on a [blog post](https://giordano.github.io/blog/2017-11-12-analemma/) by Julia wizard Mosè Giordano.
 
-For a quick low-resolutionn plot, we'll use UnicodePlots.jl.
-
 ```@example
-using Almagest, Dates, TimeZones, UnicodePlots
+using Almagest, Dates, TimeZones, Luxor
 
 start_date = ZonedDateTime(2027, 1, 1, 12, 0, 0, tz"Europe/Berlin")
-end_date = ZonedDateTime(2027, 12, 31, 12, 0, 0, tz"Europe/Berlin")
+end_date = ZonedDateTime(2028, 1, 1, 12, 0, 0, tz"Europe/Berlin")
 
 julian_dates = TimeZones.zdt2julian(start_date):TimeZones.zdt2julian(end_date)
 
@@ -84,5 +82,50 @@ for d in julian_dates
     push!(positions, [rad2deg(az), rad2deg(alt)])
 end
 
-scatterplot(first.(positions), last.(positions), title = "Analemma")
+@drawsvg begin
+    background("antiquewhite")
+    linechart(first.(positions), 
+        last.(positions),
+        xlims = (160, 185),
+        xlabel = "Azimuth", 
+        ylabel = "Altitude",
+        axisfont = 16, 
+        title = "Analemma",
+        xticks = 160:5:185,
+        xformat = v -> string(v, "°"),
+        yformat = v -> string(v, "°")
+    )
+end 
+```
+
+## The equation of time
+
+The equation of time is the east-west component of the analemma. It gives the discrepancy between *apparent solar time*, which directly tracks the diurnal motion of the Sun, and *mean solar time*, which tracks the theoretical mean Sun's motion.
+
+```@example 
+using Almagest, Dates, Luxor
+dates = Dates.DateTime(2027, 1, 1):Day(1):Dates.DateTime(2027, 12, 31)
+eot = []
+for d in dates
+    push!(eot, (d, equation_time(datetime2julian(d))))
+end
+
+@drawsvg begin
+    background("black")
+    sethue("white")
+    @layer begin
+        linechart(
+            first.(eot),
+            title = "Equation of time",
+            last.(eot),
+            ylabel = "sun ahead (+) behind (−) mean",
+            style = :line,
+            color = "yellow",
+            grid=true,
+            zerolines = true,
+            xtickangle = π/8,
+            xticks = 12,
+        )
+    end
+end 600 600
 ```

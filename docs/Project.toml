@@ -4,14 +4,16 @@ Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 DocumenterCodeBlocks = "b6400b83-267f-4b55-9fd8-bffc853bdfd8"
 DocumenterLandingPage = "1c52b33b-3e2f-4e99-b3b5-a6ad63f0d6d2"
 DocumenterTools = "35a29f4d-8980-5a13-9543-d66fff28ecb8"
-UnicodePlots = "b8865327-cd53-5732-bb35-84acbb429228"
+Luxor = "ae8d54c2-7ccd-5906-9d76-62fc9837b5bc"
 TimeZones = "f269a46b-ccf7-5d73-abea-4c690281aa53"
+
+[sources]
+Luxor = {path = "/Users/pete/.julia/dev/Luxor"}
 
 [compat]
 Colors = "0.12, 0.13"
 Documenter = "1.20"
 DocumenterCodeBlocks = "1.5.1"
 DocumenterLandingPage = "0.2.2"
+Luxor = "4.7.0"
 TimeZones = "1.23.0"
-UnicodePlots = "3.9"
-

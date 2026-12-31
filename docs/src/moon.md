@@ -16,6 +16,13 @@ println(moon_illuminated_fraction_high(jd))
 
 `moon_illuminated_fraction_low()` gives a low accuracy number describing the moon phase between 0 and 1. `moon_illuminated_fraction_high()` returns a tuple of the phase and the position angle of the moon's bright limb. [Meeus-1998: Chapter 48]
 
+```@example
+
+
+
+
+```
+
 With a little bit of extra graphic work, you can easily generate a calendar of changing moon phases. (I use Luxor.jl to make these, but any plotting package would do.)
 
 ![2027 moon card](assets/moon-card.jpg)
