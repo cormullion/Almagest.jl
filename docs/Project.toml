@@ -7,9 +7,6 @@ DocumenterTools = "35a29f4d-8980-5a13-9543-d66fff28ecb8"
 Luxor = "ae8d54c2-7ccd-5906-9d76-62fc9837b5bc"
 TimeZones = "f269a46b-ccf7-5d73-abea-4c690281aa53"
 
-[sources]
-Luxor = {path = "/Users/pete/.julia/dev/Luxor"}
-
 [compat]
 Colors = "0.12, 0.13"
 Documenter = "1.20"
